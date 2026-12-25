@@ -2,7 +2,6 @@ import {
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
-  Color,
   EdgesGeometry,
   Euler,
   Group,
@@ -193,7 +192,7 @@ export const textTexture = (text, { width = 512, height = 128, font = SANS } = {
 // Signs and dark parts stay clean so what is written on them can be read.
 const DOTS_ON = [1, 0, 0.3, 0.16];
 
-function stipple(geometry, count, random, darkInk) {
+function stipple(geometry, count, random) {
   const position = geometry.attributes.position.array;
   const normal = geometry.attributes.normal.array;
   const tone = geometry.attributes.aTone.array;
@@ -210,7 +209,7 @@ function stipple(geometry, count, random, darkInk) {
     c.fromArray(position, i * 9 + 6).sub(a);
     n.fromArray(normal, i * 9);
     const light = n.dot(LIGHT) * 0.5 + 0.5;
-    const shade = darkInk ? (1 - light) ** 1.3 : light ** 2.2;
+    const shade = (1 - light) ** 1.3;
     sum += b.cross(c).length() * (0.05 + shade) * DOTS_ON[tone[i * 3]];
     totals[i] = sum;
   }
@@ -262,12 +261,12 @@ const matrixOf = ({ at = [0, 0, 0], turn = [0, 0, 0] }) =>
   );
 
 // A rig is one object made of named, separately moving pieces.
-export function createRig({ stop, shared, random, height, dots }) {
+export function createRig({ tint, shared, random, height, dots }) {
   const uniforms = {
-    uMask: { value: new Color(stop.mask) },
-    uInk: { value: new Color(stop.ink) },
-    uCopper: { value: new Color(stop.copper) },
-    uDark: { value: new Color("#0e1116") },
+    uMask: tint.uMask,
+    uInk: tint.uInk,
+    uCopper: tint.uCopper,
+    uDark: tint.uInk,
     uLevel: { value: 0 },
     uPush: { value: 0 },
     ...shared,
@@ -344,11 +343,10 @@ export function createRig({ stop, shared, random, height, dots }) {
         return x * y + y * z + x * z;
       });
       const total = weight.reduce((sum, v) => sum + v, 0);
-      const darkInk = stop.ink !== "#ffffff";
       parts.forEach(({ group, edges }, i) => {
         const count = Math.round((dots * weight[i]) / total);
         const cloud = new Points(
-          stipple(merged[i], count, random, darkInk),
+          stipple(merged[i], count, random),
           dot,
         );
         cloud.renderOrder = 1;

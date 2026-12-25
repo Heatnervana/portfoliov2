@@ -1,67 +1,41 @@
-import { ArrowDown, ChevronDown } from "lucide-react";
-import { aiTools, profile, statement } from "../data/site";
-import { toggleTools, useToolsOpen, visit } from "../library/journey";
+import { ArrowDown } from "lucide-react";
+import { bio, profile } from "../data/site";
+import { visit } from "../library/journey";
+import { BuildRun } from "./BuildRun";
+import { CvButton } from "./CvButton";
+import { SocialLinks } from "./SocialLinks";
 import { Stop } from "./Stop";
+import { ToolBus } from "./ToolBus";
 
-export const IntroStop = () => {
-  const open = useToolsOpen();
-  return (
-    <Stop
-      id="hero"
-      level="h1"
-      name={`${profile.firstName} ${profile.middleName} ${profile.lastName}`}
-      title={
-        <button
-          type="button"
-          className="role"
-          aria-expanded={open}
-          onClick={toggleTools}
-        >
-          <span className="role-text">{profile.role}</span>
-          {/* Shows that the role opens the list of AI tools. */}
-          <ChevronDown className="role-hint" strokeWidth={2.6} aria-hidden="true" />
+export const IntroStop = () => (
+  <Stop
+    id="hero"
+    level="h1"
+    name={`${profile.firstName} ${profile.middleName} ${profile.lastName}`}
+    title={profile.role.replaceAll("-", "-\u2060")}
+  >
+    <div className="intro-act">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="button" className="btn btn-solid" onClick={() => visit("projects")}>
+          See my projects
+          <ArrowDown size={18} aria-hidden="true" />
         </button>
-      }
-      left={
-        <>
-          <p className="mt-4 text-lg">{statement}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              className="btn btn-solid"
-              onClick={() => visit("projects")}
-            >
-              See my projects
-              <ArrowDown size={18} aria-hidden="true" />
-            </button>
-          </div>
-          <p className="mt-6 flex items-center gap-3 font-semibold">
-            <span className="status-dot" aria-hidden="true" />
-            Open to opportunities
-          </p>
-        </>
-      }
-      right={
-        <div aria-live="polite">
-          {open && (
-            <>
-              <h2 className="font-bold">I build with</h2>
-              <ul className="tools-list mt-2">
-                {aiTools.map(({ name, color }) => (
-                  <li key={name}>
-                    <span
-                      aria-hidden="true"
-                      className="size-3.5 rounded-[3px] border-2 border-current"
-                      style={{ background: color }}
-                    />
-                    {name}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-      }
-    />
-  );
-};
+        <CvButton className="btn-line" />
+        <SocialLinks />
+      </div>
+      <p className="mt-5 flex items-center gap-3 font-semibold">
+        <span className="status-dot" aria-hidden="true" />
+        Open to opportunities
+      </p>
+    </div>
+    <div className="intro-about">
+      <h2 className="small-title">About me</h2>
+      <p className="prose mt-2">{bio}</p>
+    </div>
+    <BuildRun />
+    <div className="intro-tools">
+      <h2 className="small-title">I build with</h2>
+      <ToolBus />
+    </div>
+  </Stop>
+);

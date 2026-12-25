@@ -1,0 +1,76 @@
+/* Motion shared by the drawings on Home and Projects. Every part rests in its final place: the
+   keyframes only say where it comes from, so with reduced motion, or cut short, a drawing is
+   still complete. --at is when a part comes in, --for how long it takes. */
+:root {
+  --swift: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Nothing plays until the drawing is on screen. */
+.plays:not(.is-playing) *,
+.plays:not(.is-playing) *::before,
+.plays:not(.is-playing) *::after,
+.is-paused *,
+.is-paused *::before,
+.is-paused *::after {
+  animation-play-state: paused !important;
+}
+.rise {
+  animation: rise 0.6s var(--at, 0s) var(--swift) both;
+}
+.pop {
+  animation: pop 0.5s var(--at, 0s) cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}
+.slide {
+  animation: slide 0.4s var(--at, 0s) var(--swift) both;
+}
+.type {
+  animation: type var(--for, 0.8s) var(--at, 0s) steps(16) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* The clock of a drawing that plays in steps, and its button. */
+@keyframes clock {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+.play-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+/* Nothing moves by itself, so there is nothing to play. The steps can still be chosen. */
+@media (prefers-reduced-motion: reduce) {
+  .play-button {
+    display: none !important;
+  }
+}

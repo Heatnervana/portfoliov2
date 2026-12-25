@@ -13,19 +13,22 @@ export const profile = {
 
   // Optional: a form service URL that accepts JSON, e.g. Formspree.
   // Without one, the contact form opens the visitor's email app instead.
+  // With neither this nor an email address, the form is left off the site.
   contactEndpoint: null,
 };
 
-// These pop up around the chip at the first stop. Logos are in /public/logos.
-// They go clockwise from the bottom left. The colour is used for the traces and sparks that fly towards that tool.
+export const canReceiveMessages = Boolean(profile.contactEndpoint || profile.email);
+
+// Listed at the first stop, and shown around the chip when it opens. Logos are in /public/logos.
+// Around the chip they go clockwise from the bottom left.
 export const aiTools = [
-  { name: "Hermes", logo: "/logos/hermes.svg", color: "#f0a912" },
-  { name: "Kimi", logo: "/logos/kimi.svg", color: "#12b5d8" },
-  { name: "Codex", logo: "/logos/codex.svg", color: "#4a7dff" },
-  { name: "Claude Code", logo: "/logos/claude-code.svg", color: "#e0703f" },
-  { name: "Gemini", logo: "/logos/gemini.svg", color: "#12b36b" },
-  { name: "Qwen", logo: "/logos/qwen.svg", color: "#7a4dff" },
-  { name: "Python", logo: "/logos/python.svg", color: "#3776ab" },
+  { name: "Hermes", logo: "/logos/hermes.svg" },
+  { name: "Kimi", logo: "/logos/kimi.svg" },
+  { name: "Codex", logo: "/logos/codex.svg" },
+  { name: "Claude Code", logo: "/logos/claude-code.svg" },
+  { name: "Gemini", logo: "/logos/gemini.svg" },
+  { name: "Qwen", logo: "/logos/qwen.svg" },
+  { name: "Python", logo: "/logos/python.svg" },
 ];
 
 export const socials = [
@@ -34,22 +37,36 @@ export const socials = [
 ];
 
 export const bio =
-  "I'm a Computer Engineering graduate and an AI-native developer. I also do hands-on IT support, so I'm as comfortable with a network fault as with a React app.";
+  "I'm a Computer Engineering graduate and an AI-native developer. I also do hands-on IT support, including fixing network problems.";
 
-export const statement =
-  "First the spec, then the tests, then I build with AI.";
+// One part for each panel at the first stop, where it is acted out.
+export const statement = ["First the spec,", "then the tests,", "then I build with AI."];
 
+// uses lists the skills each one lights up in the toolkit, by the names in skills below.
 export const focusAreas = [
-  "AI-driven development with LLM coding agents",
-  "MCP, agent skills and RAG",
-  "Full-stack web development",
-  "IT systems & infrastructure",
+  {
+    name: "AI-driven development with LLM coding agents",
+    uses: ["Claude Code", "Codex", "MCP & skills", "Git"],
+  },
+  {
+    name: "MCP, agent skills and RAG",
+    uses: ["MCP & skills", "RAG", "Python", "AI / ML"],
+  },
+  {
+    name: "Full-stack web development",
+    uses: ["JavaScript", "React", "Node.js", "REST APIs", "SQL", "Git"],
+  },
+  {
+    name: "IT systems & infrastructure",
+    uses: ["IT Support", "Networking", "Linux", "Troubleshooting"],
+  },
 ];
 
 export const method =
   "AI-driven development means coding agents do much of the typing while I decide what gets built. The spec tells them what to make, the tests tell us both when it works, and I review the result.";
 
-// How a feature gets built, in order.
+// How a feature gets built, in order. The names also find the drawings in
+// src/components/BuildSteps.jsx.
 export const workflow = [
   {
     name: "Specify",
@@ -85,8 +102,9 @@ export const workflow = [
 //   summary    two or three sentences: the problem, and what you built
 //   facts      up to three specifics, e.g. { value: "40", label: "PCs supported" }
 //   kinds      the types of work it covers, shown instead of facts
-//   steps      how it works from start to finish, in order. Each has a one- or two-word
-//              title, a sentence, and an icon named in src/library/icons.js
+//   steps      how it works from start to finish, in order. Each has a short title and a
+//              sentence. The title also finds its drawing in src/components/StepDrawings.jsx.
+//              A step without one shows its title instead
 //   role       what you did yourself
 //   image      a file in /public, e.g. "/projects/inventory.jpg", or null for no picture
 //   wideImage  optional landscape picture for the opened project
@@ -106,27 +124,22 @@ export const projects = [
     ],
     steps: [
       {
-        icon: "upload",
         title: "Upload",
         detail: "An administrator uploads a batch of voucher PDFs.",
       },
       {
-        icon: "scan",
         title: "Read",
         detail: "The system reads the amount on each first page in the background.",
       },
       {
-        icon: "review",
         title: "Review",
         detail: "The administrator checks the batch, corrects anything unclear and saves it.",
       },
       {
-        icon: "search",
         title: "Search",
         detail: "Staff search the library and open the voucher they need.",
       },
       {
-        icon: "history",
         title: "Keep track",
         detail: "Deleted vouchers go to a recycle bin, and changes are kept in an activity history.",
       },
@@ -151,27 +164,22 @@ export const projects = [
     ],
     steps: [
       {
-        icon: "wallet",
         title: "Open the shift",
         detail: "The cashier opens a shift with the starting cash.",
       },
       {
-        icon: "barcode",
         title: "Scan",
         detail: "Items are scanned or searched, then added to the cart.",
       },
       {
-        icon: "pay",
         title: "Take payment",
         detail: "The cashier takes payment and the till works out the change.",
       },
       {
-        icon: "save",
         title: "Save",
         detail: "The whole sale is saved in one step, so a power cut can't leave half a sale.",
       },
       {
-        icon: "print",
         title: "Print and close",
         detail: "The receipt prints after saving, and the shift closes with a cash count.",
       },
@@ -196,27 +204,22 @@ export const projects = [
     ],
     steps: [
       {
-        icon: "search",
         title: "Find a place",
         detail: "Search for a place or browse by category.",
       },
       {
-        icon: "bus",
         title: "Pick how to go",
         detail: "Choose to commute or use your own vehicle.",
       },
       {
-        icon: "clock",
         title: "Check the trip",
         detail: "Check the fare, travel time and effort before leaving.",
       },
       {
-        icon: "route",
         title: "Ride by ride",
         detail: "Follow the numbered steps from ride to ride.",
       },
       {
-        icon: "download",
         title: "Keep the route",
         detail: "Save the route to the device and open it later without a connection.",
       },
@@ -237,44 +240,36 @@ export const projects = [
     facts: [],
     kinds: [
       {
-        icon: "ask",
         name: "Chatbots",
         detail: "Answer common questions in plain language, at any hour.",
       },
       {
-        icon: "bot",
         name: "AI agents",
         detail: "Plan the steps and use tools through MCP to finish a task.",
       },
       {
-        icon: "find",
         name: "RAG chatbots",
         detail: "Search your files first, then answer from what they find.",
       },
     ],
     steps: [
       {
-        icon: "ask",
         title: "Ask",
         detail: "Someone asks a question or gives a task.",
       },
       {
-        icon: "find",
         title: "Look up",
         detail: "The assistant searches the documents for the parts that matter.",
       },
       {
-        icon: "tool",
         title: "Act",
         detail: "If the task needs an action, it picks a tool and uses it.",
       },
       {
-        icon: "reply",
         title: "Answer",
         detail: "It replies, and shows which document the answer came from.",
       },
       {
-        icon: "person",
         title: "Hand over",
         detail: "If it can't find an answer, it says so and passes the question to a person.",
       },

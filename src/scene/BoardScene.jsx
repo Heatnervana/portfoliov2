@@ -41,23 +41,25 @@ export const BoardScene = () => {
           setLoading(false);
         }
       })
-      // Without WebGL the page still works as plain text on colour.
+      // Without WebGL the page is just the text, with no room left for the scene.
       .catch(() => {
         canvas.remove();
-        if (!cancelled) setLoading(false);
+        if (cancelled) return;
+        document.documentElement.classList.add("no-board");
+        setLoading(false);
       });
 
     return () => {
       cancelled = true;
       stop?.();
       canvas.remove();
-      document.documentElement.classList.remove("has-board");
+      document.documentElement.classList.remove("has-board", "no-board");
     };
   }, []);
 
   return (
     <>
-      <div ref={holder} aria-hidden="true" className="fixed inset-0" />
+      <div ref={holder} aria-hidden="true" className="scene" />
       {/* The board is a large download, so a slow connection sees this first. */}
       {loading && (
         <p role="status" className="board-loading">

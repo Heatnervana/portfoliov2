@@ -38,8 +38,6 @@ async function deliver(values) {
   return "Your email app should now be open with the message ready. Press send there to finish.";
 }
 
-const isConnected = Boolean(profile.contactEndpoint || profile.email);
-
 export const ContactForm = () => {
   const formRef = useRef(null);
   const [errors, setErrors] = useState({});
@@ -57,13 +55,6 @@ export const ContactForm = () => {
     if (firstInvalid) {
       setStatus({ state: "idle", text: "" });
       form.elements[firstInvalid].focus();
-      return;
-    }
-    if (!isConnected) {
-      setStatus({
-        state: "error",
-        text: "Message not sent. This form has no email address connected yet.",
-      });
       return;
     }
 
@@ -87,7 +78,7 @@ export const ContactForm = () => {
         const error = errors[name];
         return (
           <div key={name}>
-            <label htmlFor={`contact-${name}`} className="mb-1 block font-bold">
+            <label htmlFor={`contact-${name}`} className="mb-1 block font-semibold">
               {label}
             </label>
             <Field
@@ -102,7 +93,7 @@ export const ContactForm = () => {
               className="field"
             />
             {error && (
-              <p id={`contact-${name}-error`} className="mt-2 font-semibold">
+              <p id={`contact-${name}-error`} className="field-error">
                 {error}
               </p>
             )}
@@ -112,7 +103,7 @@ export const ContactForm = () => {
       <button
         type="submit"
         disabled={status.state === "sending"}
-        className="btn btn-ink justify-self-start disabled:opacity-70"
+        className="btn btn-solid justify-self-start disabled:opacity-70"
       >
         {status.state === "sending" ? "Sending message" : "Send message"}
       </button>

@@ -1,0 +1,387 @@
+/* The Home section. Colours come from src/index.css, shared motion from src/playback.css. */
+#hero .stop-inner {
+  display: grid;
+  gap: 1.5rem 4rem;
+}
+/* The big titles, here and on an opened project, are printed in. */
+:is(#hero, .is-project) .stop-title {
+  position: relative;
+  max-width: none;
+  width: fit-content;
+  justify-self: start;
+  font-size: clamp(2.125rem, 1.25rem + 3.6vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  animation: print 1s 0.15s var(--swift) both;
+}
+/* The print head's edge, uncovering the role as it passes. */
+#hero .stop-title::after,
+.is-project .stop-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-right: 5px solid var(--copper);
+  opacity: 0;
+  animation: print-edge 1s 0.15s var(--swift) both;
+}
+@keyframes print {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+  }
+  to {
+    clip-path: inset(-0.2em 0 -0.2em 0);
+  }
+}
+@keyframes print-edge {
+  from {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+.intro-act {
+  animation: rise 0.6s 0.45s var(--swift) both;
+}
+.intro-about {
+  animation: rise 0.6s 0.55s var(--swift) both;
+}
+#hero .status-dot {
+  animation: ping 1.2s 1.2s ease-out 3;
+}
+@keyframes ping {
+  from {
+    box-shadow: 0 0 0 0 rgb(29 78 216 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 0.8rem rgb(29 78 216 / 0);
+  }
+}
+@media (min-width: 60rem) {
+  #hero .stop-inner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .intro-about {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+  }
+  .run,
+  .intro-tools {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Spec, tests, code: three panels on one trace. */
+.run {
+  --wire: 2rem;
+  margin-top: 1rem;
+}
+.run-panels {
+  display: grid;
+  gap: var(--wire);
+}
+.run-step {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.run-phrase {
+  margin-bottom: 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  animation: light-up 0.5s var(--at) ease both;
+}
+@keyframes light-up {
+  from {
+    color: #a9b2bf;
+  }
+}
+.run-panel {
+  position: relative;
+  flex: 1;
+  min-height: 11rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #c3cad5;
+  border-radius: 12px;
+  background: var(--board);
+}
+.run-dark {
+  container-type: inline-size;
+  border-color: var(--ink);
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.13) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    var(--ink);
+  color: #fff;
+}
+.run-list {
+  display: grid;
+  gap: 0.6rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.run-list li {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+}
+.run-bullet {
+  justify-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--copper);
+  border-radius: 50%;
+}
+/* A failing and a passing state lie on top of each other. The passing one is what stays. */
+.run-mark,
+.run-score {
+  display: grid;
+}
+.run-mark > *,
+.run-score > * {
+  grid-area: 1 / 1;
+}
+.run-mark > * {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  color: #fff;
+}
+.run-mark .was-failing {
+  background: var(--danger);
+}
+.run-mark .now-passing {
+  background: var(--copper);
+}
+.was-failing {
+  opacity: 0;
+  animation: failing var(--for) var(--at) linear backwards;
+}
+@keyframes failing {
+  from {
+    opacity: 0;
+  }
+  8%,
+  to {
+    opacity: 1;
+  }
+}
+.run-score {
+  justify-items: start;
+  margin-top: 0.95rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+.run-score .was-failing {
+  color: var(--danger);
+}
+.run-score .now-passing {
+  color: var(--copper);
+}
+.run-code {
+  display: grid;
+  gap: 0.35rem;
+  overflow: hidden;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  /* The longest line is 22em wide, so it always fits the panel. */
+  font-size: min(0.875rem, 4.5cqi);
+  line-height: 1.65;
+}
+
+/* The trace between two panels: down on phones, across on wide screens. */
+.wire {
+  --shut: 1 0;
+  position: absolute;
+  top: 100%;
+  left: 2rem;
+  width: 3px;
+  height: var(--wire);
+}
+.wire-live {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: left top;
+  animation: wire-on 0.35s var(--at) linear both;
+}
+@keyframes wire-on {
+  from {
+    scale: var(--shut);
+  }
+}
+/* The finished code goes back to the tests. */
+.wire-back {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: wire-back 0.45s var(--at) ease-in-out;
+}
+.wire-back::before {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+@keyframes wire-back {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--back, 0, -100%));
+  }
+}
+.run-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.run-foot button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.run-foot button:hover {
+  color: var(--copper);
+}
+@media (min-width: 64rem) {
+  .run-panels {
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
+  .wire {
+    --shut: 0 1;
+    --back: -100%, 0;
+    top: calc(50% - 1.5px);
+    left: 100%;
+    width: calc(var(--wire) + 1px);
+    height: 3px;
+  }
+}
+
+/* The tools */
+.bus {
+  position: relative;
+  margin-top: 0.75rem;
+}
+.bus ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+}
+.bus-tool {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem;
+  border: 1px solid #c3cad5;
+  border-radius: 10px;
+  background: var(--board);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.bus-tool img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.bus-trace,
+.bus-pad {
+  display: none;
+}
+/* An odd one out takes the whole last row on phones. */
+@media (max-width: 30rem) {
+  .bus ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bus li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 64rem) {
+  .bus ul {
+    grid-template-columns: repeat(var(--count), 1fr);
+    gap: 0.75rem;
+  }
+  .bus li {
+    position: relative;
+    padding-top: 2.1rem;
+  }
+  .bus-tool {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+  }
+  .bus-tool img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .bus-trace {
+    position: absolute;
+    top: 0.7rem;
+    right: 0;
+    left: 0;
+    display: block;
+    height: 3px;
+    background: #c3cad5;
+  }
+  .bus-trace > span {
+    position: absolute;
+    inset: 0;
+    background: var(--copper);
+    transform-origin: left;
+    animation: bus-on 1.05s linear both;
+  }
+  .bus-pad {
+    position: absolute;
+    top: 0.2rem;
+    left: calc(50% - 9px);
+    display: block;
+    width: 18px;
+    height: 18px;
+    border: 4px solid var(--copper);
+    border-radius: 50%;
+    background: var(--ground);
+  }
+  /* From the pad down to the tool. */
+  .bus-pad::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 3.5px;
+    width: 3px;
+    height: 1rem;
+    background: var(--copper);
+  }
+}
+@keyframes bus-on {
+  from {
+    transform: scaleX(0);
+  }
+}

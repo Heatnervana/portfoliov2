@@ -22,9 +22,9 @@ import {
   WebGLRenderer,
 } from "three";
 import { aiTools } from "../data/site";
-import { projectLooks, PROJECTS, stops } from "../data/stops";
+import { projectPrints, PROJECTS, stops } from "../data/stops";
 import { seededRandom } from "../library/circuit";
-import { journey, lookOf, visitProject } from "../library/journey";
+import { journey, visitProject } from "../library/journey";
 import { createLetters } from "./letters";
 import { objects, SHOWCASE, SLOT } from "./objects";
 import { createRig, drawTexture } from "./rig";
@@ -150,12 +150,12 @@ const busMaterial = (uniforms) =>
 function smallParts(random) {
   const spots = [];
   for (let i = 0; i < stops.length; i += 1) {
-    for (let n = 0; n < 8; n += 1) {
-      // A loose grid either side of the name, so no two parts overlap.
-      const side = n < 4 ? -1 : 1;
+    for (let n = 0; n < 4; n += 1) {
+      // Two either side of the name, clear of its letters.
+      const side = n < 2 ? -1 : 1;
       spots.push({
-        x: i * SPACING + side * (6.4 + (n % 2) * 1.2 + random() * 0.5),
-        z: 4.2 + Math.floor((n % 4) / 2) * 1.05 + random() * 0.4,
+        x: i * SPACING + side * (7.3 + (n % 2) * 1.6 + random() * 0.3),
+        z: 4.5 + (n % 2) * 0.8 + random() * 0.3,
         across: random() > 0.5,
       });
     }
@@ -163,7 +163,7 @@ function smallParts(random) {
   return spots;
 }
 
-async function loadLogo({ logo, color }) {
+async function loadLogo({ logo }, color) {
   const image = new Image();
   image.src = logo;
   await image.decode().catch(() => {});
@@ -172,23 +172,23 @@ async function loadLogo({ logo, color }) {
     ctx.roundRect(14, 14, 228, 228, 52);
     ctx.fillStyle = "#fff";
     ctx.fill();
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 8;
     ctx.strokeStyle = color;
     ctx.stroke();
     if (image.naturalWidth || image.width) ctx.drawImage(image, 64, 64, 128, 128);
   });
 }
 
-// The chip's party trick: traces run out to the tools, with sparks in their colours.
-async function createTools(shared) {
+// When the chip opens, traces run out to the tools.
+async function createTools(shared, copper) {
   const group = new Group();
-  const logos = await Promise.all(aiTools.map(loadLogo));
+  const logos = await Promise.all(aiTools.map((tool) => loadLogo(tool, copper.getStyle())));
   const gap = (Math.PI * 2) / aiTools.length;
-  const tools = aiTools.map(({ color }, i) => {
+  const tools = aiTools.map((_, i) => {
     const angle = Math.PI / 2 + gap / 2 + i * gap;
     const x = Math.cos(angle) * 4.5;
     const z = Math.sin(angle) * 4.1 - 0.3;
-    const uniforms = { uColor: { value: new Color(color) }, uReach: { value: 0 }, ...shared };
+    const uniforms = { uColor: { value: copper }, uReach: { value: 0 }, ...shared };
     const bend = Math.min(Math.abs(x), Math.abs(z)) * 0.6;
     const wide = Math.abs(x) > Math.abs(z);
     const corner = wide
@@ -211,7 +211,7 @@ async function createTools(shared) {
           uniform float uReach, uTime;
           varying float vAlong;
           void main() {
-            if (vAlong > uReach) discard;
+            if (uReach <= 0.0 || vAlong > uReach) discard;
             float pulse = smoothstep(0.82, 1.0, fract(vAlong * 0.28 - uTime * 1.1));
             gl_FragColor = vec4(mix(mix(uColor, vec3(1.0), 0.2), vec3(1.0), pulse), 1.0);
             #include <colorspace_fragment>
@@ -226,71 +226,15 @@ async function createTools(shared) {
     return { tile, uniforms };
   });
 
-  const count = 420;
-  const random = seededRandom(9);
-  const direction = new Float32Array(count * 3);
-  const tint = new Float32Array(count * 3);
-  const life = new Float32Array(count);
-  const color = new Color();
-  for (let i = 0; i < count; i += 1) {
-    const tool = i % aiTools.length;
-    const angle = Math.PI / 2 + gap / 2 + (tool + random() - 0.5) * gap;
-    const speed = 2.5 + random() * 6.5;
-    direction.set([Math.cos(angle) * speed, 3 + random() * 6, Math.sin(angle) * speed], i * 3);
-    color.set(aiTools[tool].color).lerp(new Color("#fff"), random() * 0.45).toArray(tint, i * 3);
-    life[i] = random();
-  }
-  const sparks = new BufferGeometry();
-  sparks.setAttribute("position", new BufferAttribute(direction, 3));
-  sparks.setAttribute("aTint", new BufferAttribute(tint, 3));
-  sparks.setAttribute("aLife", new BufferAttribute(life, 1));
-  const burst = { uAge: { value: 9 }, ...shared };
-  const cloud = new Points(
-    sparks,
-    new ShaderMaterial({
-      uniforms: burst,
-      transparent: true,
-      vertexShader: /* glsl */ `
-        attribute vec3 aTint;
-        attribute float aLife;
-        uniform float uAge, uSize;
-        varying vec4 vTint;
-        void main() {
-          float age = uAge * (0.75 + aLife * 0.5);
-          vec3 p = position * age;
-          p.y = max(0.05, 1.0 + position.y * age - 7.0 * age * age);
-          vec4 view = modelViewMatrix * vec4(p, 1.0);
-          gl_Position = projectionMatrix * view;
-          gl_PointSize = uSize * (2.0 + aLife * 4.0) * smoothstep(1.5, 0.3, age) / -view.z;
-          vTint = vec4(aTint, smoothstep(1.45, 0.8, age));
-        }`,
-      fragmentShader: /* glsl */ `
-        varying vec4 vTint;
-        void main() {
-          if (vTint.a < 0.01) discard;
-          gl_FragColor = vTint;
-          #include <colorspace_fragment>
-        }`,
-    }),
-  );
-  cloud.renderOrder = 3;
-  group.add(cloud);
   group.traverse((child) => {
     child.frustumCulled = false;
   });
 
-  let since = 9;
-  let wasOpen = false;
   let shown = 0;
   return {
     group,
     update(delta, open, still) {
-      if (open && !wasOpen) since = 0;
-      wasOpen = open;
-      since += delta;
       shown = still ? Number(open) : clamp01(shown + (open ? delta : -delta * 3) * 1.15);
-      burst.uAge.value = still ? 9 : since;
-      cloud.visible = !still && since < 2.2;
       tools.forEach(({ tile, uniforms }, i) => {
         const k = clamp01(shown * 2.4 - 0.2 - i * 0.1);
         uniforms.uReach.value = ease(clamp01(k * 1.6)) * 7;
@@ -317,35 +261,17 @@ export async function createBoard(canvas, { still, onChip }) {
     uSize: { value: 60 },
     uPointer: { value: new Vector3(0, -99, 0) },
   };
+  // The page and the board share one set of colours, from the top of src/index.css.
+  const css = getComputedStyle(document.documentElement);
+  const colour = (name) => new Color(css.getPropertyValue(name).trim());
   const tint = {
-    uMask: { value: new Color() },
-    uGround: { value: new Color() },
-    uInk: { value: new Color() },
-    uCopper: { value: new Color() },
+    uMask: { value: colour("--board") },
+    uGround: { value: colour("--ground") },
+    uInk: { value: colour("--ink") },
+    uCopper: { value: colour("--copper") },
     uHead: { value: 0 },
     uTime: shared.uTime,
   };
-  const colours = new Map(
-    [...stops, ...projectLooks].map(({ id, mask, ground, ink, copper }) => [
-      id,
-      {
-        uMask: new Color(mask),
-        uGround: new Color(ground),
-        uInk: new Color(ink),
-        uCopper: new Color(copper),
-      },
-    ]),
-  );
-  // The colour of a stop right now. Projects takes the colours of whatever is open in it.
-  const sample = (out, i, key) => {
-    if (i !== PROJECTS) return out.copy(colours.get(stops[i].id)[key]);
-    const { from, to, t } = journey.swap;
-    return out
-      .copy(colours.get(lookOf(from).id)[key])
-      .lerp(colours.get(lookOf(to).id)[key], t);
-  };
-  const ahead = new Color();
-
   // The board: one long strip with a visible edge.
   const slab = new BoxGeometry(LAST + SPACING * 6, 0.5, FRONT - BACK);
   // It fades into the space behind, so there is no hard line behind the text.
@@ -366,11 +292,16 @@ export async function createBoard(canvas, { still, onChip }) {
         #include <colorspace_fragment>
       }`,
   });
-  const edge = new MeshBasicMaterial();
+  const edge = new MeshBasicMaterial({
+    color: tint.uMask.value.clone().multiplyScalar(0.42),
+  });
   const board = new Mesh(slab, [edge, edge, top, edge, edge, edge]);
   board.position.set(LAST / 2, -0.27, (FRONT + BACK) / 2);
   scene.add(board);
-  const rim = new Mesh(new PlaneGeometry(LAST + SPACING * 6, 0.06), new MeshBasicMaterial());
+  const rim = new Mesh(
+    new PlaneGeometry(LAST + SPACING * 6, 0.06),
+    new MeshBasicMaterial({ color: tint.uMask.value.clone().lerp(tint.uInk.value, 0.45) }),
+  );
   rim.rotation.x = -Math.PI / 2;
   rim.position.set(LAST / 2, 0.005, FRONT - 0.35);
   scene.add(rim);
@@ -382,12 +313,12 @@ export async function createBoard(canvas, { still, onChip }) {
   const spots = smallParts(random);
   const bodies = new InstancedMesh(
     new BoxGeometry(0.34, 0.2, 0.28),
-    new MeshBasicMaterial({ color: "#0e1116" }),
+    new MeshBasicMaterial({ color: tint.uInk.value }),
     spots.length,
   );
   const caps = new InstancedMesh(
     new BoxGeometry(0.12, 0.22, 0.3),
-    new MeshBasicMaterial(),
+    new MeshBasicMaterial({ color: tint.uCopper.value }),
     spots.length * 2,
   );
   const matrix = new Matrix4();
@@ -404,15 +335,15 @@ export async function createBoard(canvas, { still, onChip }) {
   // Projects has four objects in one place: the overview and each project. One shows at a time.
   const places = [
     ...stops.map((stop, i) => ({ stop, i, project: i === PROJECTS ? null : undefined })),
-    ...projectLooks.map((stop) => ({ stop, i: PROJECTS, project: stop.id })),
+    ...projectPrints.map((stop) => ({ stop, i: PROJECTS, project: stop.id })),
   ];
-  const isShown = ({ project }) => project === undefined || project === journey.swap.to;
+  const isShown = ({ project }) => project === undefined || project === journey.project;
   const OBJECT_Z = -0.4;
   const NAME_Z = 5.2;
   const letters = createLetters({ tint, camera, front: FRONT - 0.3, back: BACK });
   const stations = places.map(({ stop, i, project }) => {
     const { build, height, dots, reach = 2.7 } = objects[stop.id];
-    const rig = createRig({ stop, shared, random, height, dots });
+    const rig = createRig({ tint, shared, random, height, dots });
     const move = build(rig);
     rig.build();
     rig.root.position.set(i * SPACING, 0, OBJECT_Z);
@@ -425,7 +356,7 @@ export async function createBoard(canvas, { still, onChip }) {
     return { i, project, rig, move, name, reach, level: 0, push: 0, show: 0 };
   });
 
-  const tools = await createTools(shared);
+  const tools = await createTools(shared, tint.uCopper.value);
   tools.group.position.set(0, 0, -0.4);
   scene.add(tools.group);
 
@@ -440,8 +371,8 @@ export async function createBoard(canvas, { still, onChip }) {
   let frame = 0;
   let last = performance.now();
   let disposed = false;
-  let narrow = false;
   let distance = 20;
+  const band = { top: 0, bottom: 0 };
 
   const resize = () => {
     const width = canvas.clientWidth;
@@ -450,14 +381,16 @@ export async function createBoard(canvas, { still, onChip }) {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(ratio);
     renderer.setSize(width, height, false);
-    // Where the text sits below the scene, .stop reserves the room with its top padding.
+    // The scene fills the band between the header and the text. .stop reserves the room for it.
     const room = Number.parseFloat(getComputedStyle(document.querySelector(".stop")).paddingTop);
-    narrow = room > 0;
-    const header = narrow ? 52 : 0;
-    const sceneHeight = narrow ? room - header : height * 0.93;
+    const header = document.querySelector(".top-bar").offsetHeight;
+    const sceneHeight = room - header;
+    band.top = header;
+    band.bottom = room;
+    const narrow = width < 640;
     const aspect = width / sceneHeight;
     const half = Math.tan((camera.fov / 2) * (Math.PI / 180));
-    distance = Math.max(11.6 / (2 * half), (narrow ? 9.8 : 15) / (2 * half * aspect));
+    distance = Math.max(10.4 / (2 * half), (narrow ? 9.8 : 15) / (2 * half * aspect));
     camera.aspect = aspect;
     camera.setViewOffset(width, sceneHeight, 0, -header, width, height);
     camera.updateProjectionMatrix();
@@ -476,22 +409,17 @@ export async function createBoard(canvas, { still, onChip }) {
   };
 
   const draw = (now) => {
-    const delta = Math.min(0.05, (now - last) / 1000);
+    // The first frame can carry a time from before the scene was built, so never go backwards.
+    const passed = clamp01((now - last) / 250) * 0.25;
+    const delta = Math.min(0.05, passed);
     last = now;
     if (!still) shared.uTime.value += delta;
     const time = still ? 2.4 : shared.uTime.value;
-    const { position, toolsOpen } = journey;
+    const { position, toolsOpen, preview } = journey;
+    // The model under the pointer lifts, or else the one the showcase below is about.
+    const lifted = picked >= 0 ? picked : SHOWCASE.findIndex(({ id }) => id === preview);
 
-    const from = Math.floor(position);
-    const to = Math.min(from + 1, stops.length - 1);
-    const mix = position - from;
-    for (const key of ["uMask", "uGround", "uInk", "uCopper"]) {
-      sample(tint[key].value, from, key).lerp(sample(ahead, to, key), mix);
-    }
-    edge.color.copy(tint.uMask.value).multiplyScalar(0.42);
-    rim.material.color.copy(tint.uMask.value).lerp(tint.uInk.value, 0.45);
-    caps.material.color.copy(tint.uCopper.value);
-
+    const mix = position - Math.floor(position);
     const x = position * SPACING;
     tint.uHead.value = x + 3.6;
     sway.x += ((pointer.inside ? pointer.x - 0.5 : 0) - sway.x) * 0.06;
@@ -522,7 +450,7 @@ export async function createBoard(canvas, { still, onChip }) {
       const away = Math.abs(position - i);
       const near = ease(clamp01(1.45 - away * 2.6)) * ease(station.show);
       const goal = near * (rig.height + 2);
-      station.level = still ? goal : Math.min(goal, station.level + delta * rig.height * 1.1);
+      station.level = still ? goal : Math.min(goal, station.level + passed * rig.height * 1.4);
       rig.uniforms.uLevel.value = station.level;
       rig.root.visible = away < 0.6 && station.show > 0;
       const printed = ease(clamp01((0.9 - away) * 2.4)) * ease(station.show);
@@ -531,7 +459,7 @@ export async function createBoard(canvas, { still, onChip }) {
       station.push += ((away < 0.2 ? 1 : 0) - station.push) * 0.08;
       rig.uniforms.uPush.value = station.push;
       if (!rig.root.visible) return;
-      const turn = move(time, { toolsOpen, picked })?.turn ?? 0;
+      const turn = move(time, { toolsOpen, picked: lifted })?.turn ?? 0;
       rig.root.rotation.y = turn + sway.x * 0.5 + (still ? 0 : Math.sin(time * 0.5) * 0.05);
     });
     letters.focus(standing);
@@ -541,10 +469,18 @@ export async function createBoard(canvas, { still, onChip }) {
     renderer.render(scene, camera);
   };
 
+  // The text scrolls over the scene. While it covers all of it, there is nothing to draw.
+  const sections = [...document.querySelectorAll(".stop")];
+  const inView = () =>
+    sections.some((section) => {
+      const { top } = section.getBoundingClientRect();
+      return top < band.bottom && top + band.bottom > band.top;
+    });
+
   const loop = (now) => {
     if (disposed) return;
     frame = requestAnimationFrame(loop);
-    if (!document.hidden) draw(now);
+    if (!document.hidden && inView()) draw(now);
   };
 
   const current = (i) => stations.find((station) => station.i === i && isShown(station));
@@ -562,7 +498,7 @@ export async function createBoard(canvas, { still, onChip }) {
   };
   // In the overview: which project is under the pointer?
   const pickProject = (over) => {
-    if (over !== PROJECTS || journey.swap.to !== null) return -1;
+    if (over !== PROJECTS || journey.project !== null) return -1;
     const x = hit.x - over * SPACING;
     return SHOWCASE.findIndex((mini) => Math.abs(x - mini.x) < SLOT / 2);
   };
@@ -570,7 +506,7 @@ export async function createBoard(canvas, { still, onChip }) {
   // The letters of a name can be picked up. A finger gets a little room for error.
   const root = document.documentElement;
   const taken = (event) =>
-    event.target.closest?.("a, button, input, textarea, dialog, [data-copy]");
+    event.target.closest?.("header, nav, [data-panel]");
   const slopOf = (event) => (event.pointerType === "mouse" ? 0 : 14);
   let dropped = 0;
   const pressed = { x: 0, y: 0 };

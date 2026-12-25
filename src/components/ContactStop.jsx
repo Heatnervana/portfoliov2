@@ -1,38 +1,35 @@
 import { ArrowUp } from "lucide-react";
-import { profile } from "../data/site";
-import { scrollToStop } from "../library/motion";
+import { canReceiveMessages, profile } from "../data/site";
+import { visit } from "../library/journey";
 import { ContactForm } from "./ContactForm";
+import { HelloBoard } from "./HelloBoard";
 import { SocialLinks } from "./SocialLinks";
 import { Stop } from "./Stop";
 
 export const ContactStop = () => (
-  <Stop
-    id="contact"
-    name="Contact"
-    title="Let's build something."
-    left={
-      <>
-        <p className="mt-4 text-lg">
+  <Stop id="contact" name="Contact" title="Let's build something.">
+    <div className="columns">
+      <div>
+        <p className="lead">
           Available for full-time roles, freelance, and collaborations.
         </p>
         {profile.email && (
-          <p className="mt-4">
-            <a className="link break-all" href={`mailto:${profile.email}`}>
-              {profile.email}
-            </a>
-          </p>
+          <a className="link mt-4 break-all" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
         )}
-        <SocialLinks className={profile.email ? "mt-1" : "mt-4"} />
-        <button
-          type="button"
-          className="btn btn-line mt-6"
-          onClick={() => scrollToStop("hero")}
-        >
-          <ArrowUp size={18} aria-hidden="true" />
-          Back to start
-        </button>
-      </>
-    }
-    right={<ContactForm />}
-  />
+        {/* Without a form, the profiles are the way to get in touch. */}
+        {canReceiveMessages && <SocialLinks className="mt-2" />}
+        <div className="mt-6 flex flex-wrap gap-3">
+          {!canReceiveMessages && <SocialLinks linkClass="btn btn-solid" />}
+          <button type="button" className="btn btn-line" onClick={() => visit("hero")}>
+            <ArrowUp size={18} aria-hidden="true" />
+            Back to top
+          </button>
+        </div>
+      </div>
+      {/* Without somewhere to send a message, there is no form to fill in for nothing. */}
+      {canReceiveMessages ? <ContactForm /> : <HelloBoard />}
+    </div>
+  </Stop>
 );

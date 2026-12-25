@@ -1,35 +1,38 @@
-import { profile, socials } from "../data/site";
-import { scrollToStop } from "../library/motion";
+import { profile } from "../data/site";
+import { stops } from "../data/stops";
+import { useActiveStop, visit } from "../library/journey";
 import { CvButton } from "./CvButton";
 
-const github = socials.find(({ name, url }) => name === "GitHub" && url);
+const go = (id) => (event) => {
+  event.preventDefault();
+  visit(id);
+};
 
-export const TopBar = () => (
-  <header className="top-bar">
-    <a
-      href="#hero"
-      onClick={(event) => {
-        event.preventDefault();
-        scrollToStop("hero");
-      }}
-      className="text-xl leading-none"
-      aria-label={`${profile.firstName} ${profile.middleName} ${profile.lastName}, back to start`}
-    >
-      <span className="face-regular whitespace-nowrap max-sm:block">
-        {profile.firstName} {profile.middleName}
-      </span>{" "}
-      <span className="face-bold">{profile.lastName}</span>
-    </a>
-    <div className="flex items-center gap-5">
-      {github && (
-        <a
-          // On small phones the link makes way for the CV button, when there is one.
-          className={`link ${profile.cv ? "max-[25rem]:!hidden" : ""}`}
-          href={github.url} target="_blank" rel="noreferrer">
-          GitHub
+export const TopBar = () => {
+  const active = useActiveStop();
+  return (
+    <header className="top-bar">
+      <div className="top-bar-inner">
+        <a href="#hero" onClick={go("hero")} className="brand">
+          {profile.firstName} {profile.middleName} {profile.lastName}
         </a>
-      )}
-      <CvButton className="btn-solid" />
-    </div>
-  </header>
-);
+        <nav aria-label="Main" className="menu">
+          <ol>
+            {stops.map(({ id, label }, i) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={i === active ? "true" : undefined}
+                  onClick={go(id)}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <CvButton className="btn-line" />
+      </div>
+    </header>
+  );
+};

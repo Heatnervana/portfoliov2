@@ -3,22 +3,21 @@
 My portfolio, built as one long 3D circuit board. Scrolling moves a camera
 along the board from stop to stop, and each stop prints its own object out of
 the board. The name of each stop stands on the board in block letters that you
-can pick up and throw.
+can pick up and throw. The text sits in an ordinary page below the scene.
 
-![The Start stop: a chip with the initials JP floating above a cream circuit board](docs/preview.jpg)
+![The Start stop: a chip with the initials JP floating above a white circuit board](docs/preview.jpg)
 
 ## The stops
 
 | Stop | What is there |
 |---|---|
-| Start | Who I am. The chip opens to show the AI tools I build with. |
-| Projects | Four entries. Pick one and the board changes colour and prints that project. |
-| Method | How I build: AI-driven development in five steps, from the spec to a security audit and final check. |
-| Toolkit | The tools and skills I use, as 16 chips. |
-| Contact | A contact form and my links. |
+| Home | Who I am, a short animation of how I build (spec, tests, code) and the AI tools I use. |
+| Projects | A list wired to a stage. Pick a project and a short animation acts out what it does, and its model lifts off the board. "View project" opens a walkthrough that plays how it works, step by step. |
+| Method | How I build: AI-driven development in five steps, from the spec to a security audit and final check. Each step has a small drawing that plays in turn. |
+| Toolkit | My skills as four stacked layers. Each focus area sends a signal through them and lights the skills it uses. |
+| Contact | My links, and the kinds of work I am open to. A contact form takes the place of the drawing once there is an email address or form service. |
 
-Scroll to travel along the board, click a stop on the rail at the bottom, or
-press the left and right arrow keys to go one stop back or forward.
+Scroll to travel along the board, pick a stop in the menu, or press the left and right arrow keys to go one stop back or forward.
 
 ## Projects shown
 
@@ -59,15 +58,17 @@ Then open http://localhost:5173.
 | To change | Edit |
 |---|---|
 | Name, role, CV, email, links, projects, skills | `src/data/site.js` |
-| Stop names and colours | `src/data/stops.js` |
+| The drawing for each project step | `src/components/StepDrawings.jsx` |
+| Stop names | `src/data/stops.js` |
+| Colours of the page and the board | the top of `src/index.css` |
 | How the block letters look and behave | `src/scene/letters.js` |
 | The 3D objects | `src/scene/objects.js` |
 | Camera, board and traces | `src/scene/board.js` |
 | Page styles | `src/index.css` |
 
 In `src/data/site.js`, any value left as `null` is left off the site until it
-is filled in. The contact form needs an email address or a form service
-before it can send.
+is filled in. The contact form appears once there is an email address or a form
+service to send to.
 
 The block letters are built from letter shapes stored in
 `src/scene/glyphs.json`. It holds capitals, digits and `& + - . ! ? '`. To add
@@ -82,4 +83,4 @@ node scripts/make-glyphs.mjs
 - All content is real text, so it works with a screen reader and the keyboard.
 - With "reduce motion" turned on, the camera does not travel, objects do not animate
   and the block letters stay in place.
-- Without WebGL, the site shows the text on plain colour and leaves out the 3D board.
+- Without WebGL, the site leaves out the 3D board and shows only the text.

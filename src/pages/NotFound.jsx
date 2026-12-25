@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
+import "../contact.css";
 
 export const NotFound = () => (
-  <main className="grid min-h-svh content-center justify-items-start gap-8 px-gutter">
-    <h1 className="display">
-      <span className="face-regular block">Page</span>
-      <span className="face-bold block">not found</span>
-    </h1>
-    <Link to="/" className="btn btn-solid">
+  <main className="lost">
+    <div className="lost-trace" aria-hidden="true">
+      <span />
+      <span />
+    </div>
+    <h1 className="stop-title">Page not found</h1>
+    <p className="lead">The link may be old, or the address may have a typing mistake.</p>
+    <Link to="/" className="btn btn-solid mt-6">
       Back to the portfolio
     </Link>
   </main>

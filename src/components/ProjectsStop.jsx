@@ -1,125 +1,87 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { projects } from "../data/site";
-import { lookOf, useProject, visit, visitProject } from "../library/journey";
+import { useProject, visit, visitProject } from "../library/journey";
+import { useSeen } from "../library/useSeen";
+import { ProjectShowcase } from "./ProjectShowcase";
 import { Stop } from "./Stop";
+import { Walkthrough } from "./Walkthrough";
 
-const kindOf = ({ category, status }) =>
-  [category, status].filter(Boolean).join(", ");
+const kindOf = ({ category, status }) => [category, status].filter(Boolean).join(", ");
 
-// One project in the list. The two bands are its colour code, like the bands on a resistor:
-// the colour the board turns when it is opened, and the colour of its traces.
-const ProjectRow = ({ project }) => {
-  const look = lookOf(project.id);
+// Three things worth knowing: its facts, or else the kinds of work it covers.
+const Highlights = ({ facts, kinds = [] }) => {
+  const [ref, seen] = useSeen();
+  const highlights = facts.length
+    ? facts
+    : kinds.map(({ name, detail }) => ({ value: name, label: detail }));
   return (
-    <li>
-      <button
-        type="button"
-        className="project-row"
-        style={{ "--band-board": look.mask, "--band-trace": look.copper }}
-        onClick={() => visitProject(project.id)}
-      >
-        <span className="project-bands" aria-hidden="true" />
-        <span className="project-row-head">
-          <span className="project-row-name">{project.name}</span>
-          {project.status && <span className="project-row-status">{project.status}</span>}
-        </span>
-        <span className="project-row-line">{project.tagline}</span>
-      </button>
-    </li>
+    <dl ref={ref} className={`highlights plays ${seen ? "is-playing" : ""}`}>
+      {highlights.map(({ value, label }, i) => (
+        <div key={value} style={{ "--at": `${i * 0.15}s` }}>
+          <dt className="rise">{value}</dt>
+          <dd className="rise">{label}</dd>
+        </div>
+      ))}
+    </dl>
   );
 };
 
-// All of them side by side.
-const overview = {
-  name: "My projects",
-  title: "Three apps, plus chatbots and AI agents.",
-  left: (
-    <p className="mt-4">
+const Tech = ({ tech, className = "" }) => (
+  <ul className={`tag-list ${className}`} aria-label="Built with">
+    {tech.map((name) => (
+      <li key={name}>{name}</li>
+    ))}
+  </ul>
+);
+
+const Overview = () => (
+  <>
+    <p className="lead">
       The apps are for the web, the desktop and phones. I built each one on my
       own with AI-{"\u2060"}driven development. AI Agents covers chatbots, agents
-      and RAG. Pick one here or on the board to open it.
+      and RAG.
     </p>
-  ),
-  right: (
-    <ul className="project-rows">
-      {projects.map((project) => (
-        <ProjectRow key={project.id} project={project} />
-      ))}
-    </ul>
-  ),
-};
+    <ProjectShowcase />
+  </>
+);
 
-// One of them, opened.
-const detail = (project, next, onOpen) => ({
-  name: project.name,
-  title: project.tagline,
-  top: (
-    <nav aria-label="Projects" className="flex flex-wrap gap-2">
-      <button type="button" className="btn btn-line max-[359px]:px-4!" onClick={() => visit("projects")}>
-        <ArrowLeft size={18} aria-hidden="true" />
-        All projects
-      </button>
-      <button
-        type="button"
-        className="btn btn-line max-[359px]:px-4!"
-        onClick={() => visitProject(next.id)}
-        aria-label={`Next project: ${next.name}`}
-      >
-        Next
-        <ArrowRight size={18} aria-hidden="true" />
-      </button>
-    </nav>
-  ),
-  left: (
-    <>
-      <p className="mt-3 font-semibold">
-        {kindOf(project)}
-      </p>
-      <p className="mt-4">{project.summary}</p>
-      <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" className="btn btn-solid" onClick={onOpen}>
-          See how it works
-        </button>
+// One project, opened. Anything it has not been given yet is left out.
+const Detail = ({ project }) => (
+  <>
+    <p className="project-tagline">{project.tagline}</p>
+    {project.steps.length > 0 && <Walkthrough project={project} />}
+    <div className="columns mt-12">
+      <div>
+        <h3 className="small-title">What it is</h3>
+        <p className="prose mt-2">{project.summary}</p>
+        {project.liveUrl && (
+          <a className="btn btn-solid mt-6" href={project.liveUrl} target="_blank" rel="noreferrer">
+            Open live site
+            <ExternalLink size={18} aria-hidden="true" />
+          </a>
+        )}
       </div>
-    </>
-  ),
-  right: (
-    <>
-      {project.kinds ? (
-        <dl className="kinds">
-          {project.kinds.map(({ name, detail }) => (
-            <div key={name} className="mb-3">
-              <dt className="text-xl leading-tight font-extrabold">{name}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <dl className="facts">
-          {project.facts.map(({ value, label }) => (
-            <div key={label} className="flex flex-col-reverse justify-end">
-              <dt>{label}</dt>
-              <dd className="text-2xl leading-tight font-extrabold tracking-tight">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {project.role && (
-        <>
-          <h3 className="mt-6 font-bold">My role</h3>
-          <p>{project.role}</p>
-        </>
-      )}
-      <h3 className="mt-4 font-bold">Built with</h3>
-      <p>{project.tech.join(", ")}</p>
-    </>
-  ),
-});
+      <div>
+        <h3 className="small-title">My role</h3>
+        <p className="mt-2">{project.role}</p>
+        <h3 className="small-title mt-6">Built with</h3>
+        <Tech tech={project.tech} className="mt-3" />
+      </div>
+    </div>
+    <Highlights facts={project.facts} kinds={project.kinds} />
+    {project.image && (
+      <img
+        src={project.wideImage || project.image}
+        alt={`${project.name} screenshot`}
+        loading="lazy"
+        className="mt-10 w-full rounded-xl border border-(--line)"
+      />
+    )}
+  </>
+);
 
-export const ProjectsStop = ({ onOpen }) => {
+export const ProjectsStop = () => {
   const opened = useProject();
   const index = projects.findIndex(({ id }) => id === opened);
   const title = useRef(null);
@@ -135,19 +97,57 @@ export const ProjectsStop = ({ onOpen }) => {
   useEffect(() => {
     if (!opened) return undefined;
     const onKey = (event) => {
-      if (event.key === "Escape" && !document.querySelector("dialog[open]")) {
-        visit("projects");
-      }
+      if (event.key === "Escape") visit("projects");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [opened]);
 
-  const view =
-    index < 0
-      ? overview
-      : detail(projects[index], projects[(index + 1) % projects.length], () =>
-          onOpen(index),
-        );
-  return <Stop id="projects" view={opened ?? "all"} titleRef={title} {...view} />;
+  if (index < 0) {
+    return (
+      <Stop
+        id="projects"
+        view="all"
+        titleRef={title}
+        name="My projects"
+        title="Three apps, plus chatbots and AI agents."
+      >
+        <Overview />
+      </Stop>
+    );
+  }
+
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+  return (
+    <Stop
+      id="projects"
+      view={project.id}
+      titleRef={title}
+      title={project.name}
+      className="is-project"
+      top={
+        <div className="project-top">
+          <p className="muted">{kindOf(project)}</p>
+          <nav aria-label="Projects" className="flex gap-3">
+            <button type="button" className="btn btn-line" onClick={() => visit("projects")}>
+              <ArrowLeft size={18} aria-hidden="true" />
+              All projects
+            </button>
+            <button
+              type="button"
+              className="btn btn-line"
+              onClick={() => visitProject(next.id)}
+              aria-label={`Next project: ${next.name}`}
+            >
+              Next
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </nav>
+        </div>
+      }
+    >
+      <Detail project={project} />
+    </Stop>
+  );
 };
