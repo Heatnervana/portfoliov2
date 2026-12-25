@@ -31,11 +31,11 @@ export const aiTools = [
   { name: "Python", logo: "/logos/python.svg" },
 ];
 
-// Facebook has a button of its own in the header, on Home and in Contact.
+// Facebook has a button of its own on Home and in Contact.
 export const socials = [
   { name: "Facebook", url: "https://www.facebook.com/john.patrick.yadao.2024" },
   { name: "LinkedIn", url: null },
-  { name: "GitHub", url: "https://github.com/Heatnervana" },
+  { name: "GitHub", url: null },
 ];
 
 export const bio =

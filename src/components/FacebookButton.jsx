@@ -16,9 +16,9 @@ const Logo = () => (
 );
 
 // The quickest way to reach me, so it gets a button of its own.
-export const FacebookButton = ({ className = "" }) =>
+export const FacebookButton = () =>
   url ? (
-    <a href={url} target="_blank" rel="noreferrer" className={`btn btn-facebook ${className}`}>
+    <a href={url} target="_blank" rel="noreferrer" className="btn btn-facebook">
       <Logo />
       Facebook
     </a>

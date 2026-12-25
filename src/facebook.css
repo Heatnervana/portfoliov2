@@ -1,4 +1,4 @@
-/* The Facebook button in the header and on Home, and the card in Contact. Black like the site's
+/* The Facebook button on Home and the card in Contact. Black like the site's
    panels, so that the logo is the only spot of Facebook's own blue. */
 .btn-facebook,
 .facebook-card {
@@ -17,7 +17,7 @@
   height: 1.5rem;
   transition: transform 0.35s var(--swift);
 }
-/* Light crosses it once when the page opens, and again when pointed at. */
+/* Light crosses it when pointed at. */
 .btn-facebook::before,
 .facebook-card::before {
   content: "";
@@ -25,14 +25,6 @@
   inset: 0;
   background: linear-gradient(105deg, transparent 35%, rgb(124 157 255 / 0.45) 50%, transparent 65%);
   transform: translateX(-100%);
-}
-.top-facebook::before {
-  animation: facebook-shine 1s 1.4s ease-in-out;
-}
-@keyframes facebook-shine {
-  to {
-    transform: translateX(100%);
-  }
 }
 .facebook-card {
   display: flex;
