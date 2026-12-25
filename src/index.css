@@ -83,7 +83,12 @@
   white-space: nowrap;
   transition:
     background-color 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    transform 0.2s;
+}
+/* Touch screens have no hover, so a press answers too. */
+.btn:active {
+  transform: scale(0.96);
 }
 .btn-solid {
   background: var(--copper);

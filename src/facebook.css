@@ -41,6 +41,10 @@
   max-width: 25rem;
   padding: 0.9rem 1rem;
   border-radius: 12px;
+  transition: transform 0.2s;
+}
+.facebook-card:active {
+  transform: scale(0.98);
 }
 .facebook-card .facebook-logo {
   width: 2.75rem;

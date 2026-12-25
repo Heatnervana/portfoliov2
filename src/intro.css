@@ -311,9 +311,34 @@
   width: 1.5rem;
   height: 1.5rem;
 }
-.bus-trace,
+/* The signal runs along the top, and each tool turns into place as it lands. */
+.bus-trace {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin-bottom: 0.85rem;
+  background: #c3cad5;
+}
+.bus-trace > span {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: left;
+  animation: bus-on 1.05s linear both;
+}
 .bus-pad {
   display: none;
+}
+@media (max-width: 63.99rem) {
+  .bus-tool img {
+    animation: bus-logo 0.7s calc(var(--at) + 0.25s) var(--swift) both;
+  }
+}
+@keyframes bus-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
 }
 /* An odd one out takes the whole last row on phones. */
 @media (max-width: 30rem) {
@@ -322,6 +347,13 @@
   }
   .bus li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
+  }
+}
+@media (max-width: 23.4rem) {
+  .bus-tool {
+    gap: 0.45rem;
+    padding-inline: 0.55rem;
+    font-size: 0.9375rem;
   }
 }
 @media (min-width: 64rem) {
@@ -347,16 +379,7 @@
     top: 0.7rem;
     right: 0;
     left: 0;
-    display: block;
-    height: 3px;
-    background: #c3cad5;
-  }
-  .bus-trace > span {
-    position: absolute;
-    inset: 0;
-    background: var(--copper);
-    transform-origin: left;
-    animation: bus-on 1.05s linear both;
+    margin: 0;
   }
   .bus-pad {
     position: absolute;
