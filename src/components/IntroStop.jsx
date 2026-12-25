@@ -3,6 +3,7 @@ import { bio, profile } from "../data/site";
 import { visit } from "../library/journey";
 import { BuildRun } from "./BuildRun";
 import { CvButton } from "./CvButton";
+import { FacebookButton } from "./FacebookButton";
 import { SocialLinks } from "./SocialLinks";
 import { Stop } from "./Stop";
 import { ToolBus } from "./ToolBus";
@@ -15,11 +16,12 @@ export const IntroStop = () => (
     title={profile.role.replaceAll("-", "-\u2060")}
   >
     <div className="intro-act">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="intro-actions flex flex-wrap items-center gap-x-4 gap-y-3">
         <button type="button" className="btn btn-solid" onClick={() => visit("projects")}>
           See my projects
           <ArrowDown size={18} aria-hidden="true" />
         </button>
+        <FacebookButton />
         <CvButton className="btn-line" />
         <SocialLinks />
       </div>

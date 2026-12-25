@@ -33,7 +33,7 @@ at every stop, and the contact form cannot send.
 - **Toolkit:** the skills are four stacked layers with the systems at the bottom. Each focus
   area lights the skills it uses, listed under `focusAreas` in `src/data/site.js`.
 - **Contact:** the three kinds of work on offer are wired to one chip, which switches on when
-  their signals arrive, and visitors are pointed to GitHub. The contact form takes its place
+  their signals arrive, and visitors are pointed to Facebook and GitHub. The contact form takes its place
   once an email address or form service is set.
 - **Text:** left-aligned, not justified. Wording stays, apart from lines that
   describe the old colours.

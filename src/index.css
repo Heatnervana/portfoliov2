@@ -156,6 +156,10 @@
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
+.top-bar .btn {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+}
 .menu ol {
   display: flex;
   gap: 0.25rem;
@@ -186,6 +190,35 @@
 }
 .menu a[aria-current]::after {
   transform: none;
+}
+/* The header has less room. The CV is still on Home, right below. */
+@media (max-width: 63.99rem) {
+  .top-bar .btn-line {
+    display: none;
+  }
+}
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .top-bar-inner {
+    gap: 0.75rem;
+  }
+  .menu a {
+    padding-inline: 0.5rem;
+  }
+  .menu a::after {
+    inset-inline: 0.5rem;
+  }
+}
+@media (max-width: 23.4rem) {
+  .top-bar-inner {
+    gap: 0.75rem;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .top-bar .btn {
+    gap: 0.4rem;
+    padding-inline: 0.65rem;
+  }
 }
 @media (max-width: 47.99rem) {
   .menu {

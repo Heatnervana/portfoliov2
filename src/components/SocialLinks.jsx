@@ -1,7 +1,7 @@
 import { socials } from "../data/site";
 
-// Only the profiles that have a link are listed.
-const linked = socials.filter(({ url }) => url);
+// Only the profiles that have a link are listed. Facebook has its own button.
+const linked = socials.filter(({ name, url }) => url && name !== "Facebook");
 
 export const SocialLinks = ({ className = "", linkClass = "link" }) =>
   linked.length > 0 && (

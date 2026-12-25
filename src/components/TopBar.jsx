@@ -2,6 +2,7 @@ import { profile } from "../data/site";
 import { stops } from "../data/stops";
 import { useActiveStop, visit } from "../library/journey";
 import { CvButton } from "./CvButton";
+import { FacebookButton } from "./FacebookButton";
 
 const go = (id) => (event) => {
   event.preventDefault();
@@ -32,6 +33,7 @@ export const TopBar = () => {
           </ol>
         </nav>
         <CvButton className="btn-line" />
+        <FacebookButton className="top-facebook" />
       </div>
     </header>
   );
