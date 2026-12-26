@@ -65,6 +65,34 @@
   }
 }
 
+/* The button is the step's name, but all of the step can be pressed. */
+.flow-play {
+  text-align: left;
+}
+.flow-play::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 -0.5rem;
+  border-radius: 12px;
+}
+.flow-play:focus-visible {
+  outline: none;
+}
+.flow-play:focus-visible::after {
+  outline: 3px solid var(--copper);
+  outline-offset: 5px;
+}
+.flow-step:has(.flow-play:hover) .flow-card {
+  box-shadow: 0 0 0 2px var(--copper);
+}
+.flow-step:has(.flow-play:hover) .small-title {
+  color: var(--copper);
+}
+.flow-step:has(.flow-play:active) .flow-card {
+  box-shadow: 0 0 0 4px var(--copper);
+}
+
 /* The drawings */
 .flow-card {
   position: relative;
@@ -274,4 +302,8 @@
   .flow-card {
     padding-inline: 0.8rem;
   }
+}
+/* Played again, a step does not wait for the ones before it. */
+.flow-step.is-replay {
+  --base: 0s;
 }

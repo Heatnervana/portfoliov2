@@ -14,6 +14,11 @@ export function startSmoothScroll() {
   };
 }
 
+export function scrollToY(top) {
+  if (lenis) lenis.scrollTo(top, { duration: 0.8, force: true });
+  else window.scrollTo(0, top);
+}
+
 export function scrollToStop(id) {
   const element = document.getElementById(id);
   if (lenis) {

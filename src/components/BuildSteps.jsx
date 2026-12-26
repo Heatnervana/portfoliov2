@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Check, Lock, X } from "lucide-react";
 import { aiTools, workflow } from "../data/site";
+import { prefersReducedMotion } from "../library/motion";
 import { useSeen } from "../library/useSeen";
 import { useVisit } from "../library/useVisit";
 import "../method.css";
@@ -131,24 +133,45 @@ const Finish = () => (
 
 const drawings = { Specify, Test, Build, Secure, Check: Finish };
 
-const Step = ({ name, detail, index, playing }) => {
+// Pressing a step plays it again, right away and on its own.
+const Step = ({ name, detail, index, playing, canReplay }) => {
   const [ref, inView] = useSeen();
+  const [replay, setReplay] = useState(0);
   const Drawing = drawings[name];
   return (
     <li
-      className={`flow-step plays ${playing && inView ? "is-playing" : ""}`}
+      className={`flow-step plays ${playing && (inView || replay) ? "is-playing" : ""} ${replay ? "is-replay" : ""}`}
       style={{ "--i": index }}
     >
-      <span className="flow-number" aria-hidden="true">
+      {/* A new key starts these three from the beginning. */}
+      <span key={`number-${replay}`} className="flow-number" aria-hidden="true">
         {index + 1}
       </span>
-      <span className="flow-trace" aria-hidden="true">
+      <span key={`trace-${replay}`} className="flow-trace" aria-hidden="true">
         <span />
       </span>
-      <div ref={ref} className={`flow-card ${name === "Build" ? "is-dark" : ""}`} aria-hidden="true">
+      <div
+        key={`card-${replay}`}
+        ref={ref}
+        className={`flow-card ${name === "Build" ? "is-dark" : ""}`}
+        aria-hidden="true"
+      >
         {Drawing && <Drawing />}
       </div>
-      <h3 className="small-title">{name}</h3>
+      <h3 className="small-title">
+        {canReplay ? (
+          <button
+            type="button"
+            className="flow-play"
+            aria-label={`${name}: play this step`}
+            onClick={() => setReplay((count) => count + 1)}
+          >
+            {name}
+          </button>
+        ) : (
+          name
+        )}
+      </h3>
       <p className="muted mt-1">{detail}</p>
     </li>
   );
@@ -156,15 +179,25 @@ const Step = ({ name, detail, index, playing }) => {
 
 export const BuildSteps = ({ intro }) => {
   const [ref, { visit, playing }] = useVisit("about", { threshold: 0 });
+  // With reduced motion there is nothing to play.
+  const canReplay = !prefersReducedMotion();
 
   return (
     <>
       <p className="lead">{intro}</p>
+      {canReplay && <p className="muted mt-3">Choose a step to play it again.</p>}
       <div ref={ref}>
         {/* A new key puts the steps back at the beginning. */}
         <ol key={visit} className="flow">
           {workflow.map(({ name, detail }, i) => (
-            <Step key={name} name={name} detail={detail} index={i} playing={playing} />
+            <Step
+              key={name}
+              name={name}
+              detail={detail}
+              index={i}
+              playing={playing}
+              canReplay={canReplay}
+            />
           ))}
         </ol>
       </div>

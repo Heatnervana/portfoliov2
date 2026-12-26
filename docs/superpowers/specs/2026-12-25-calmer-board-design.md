@@ -26,6 +26,7 @@ at every stop, and the contact form cannot send.
 - **Projects:** a list wired to one stage. The chosen project plays a short drawing
   of what it does, with its summary facts and tools beside it.
   Opening one shows everything in the page, in one step instead of two.
+  Scrolling goes through the projects while the stage stays in place.
 - **An opened project:** a walkthrough. Each step has its own drawing on the stage, and the
   trace between two steps fills while it plays. Choosing a step stops there.
 - **Method:** one feature goes through the five steps. Its three rules are written, fail as

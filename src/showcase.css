@@ -3,6 +3,9 @@
   --gap: 1.25rem;
   display: grid;
   gap: var(--gap);
+}
+.showcase-track {
+  --stage: 22rem;
   margin-top: 2rem;
 }
 
@@ -58,7 +61,7 @@
 }
 .stage {
   position: relative;
-  height: 22rem;
+  height: var(--stage);
   overflow: hidden;
   background: var(--ink);
   color: #fff;
@@ -658,5 +661,104 @@
   }
   .receipt span {
     grid-area: 2 / 1;
+  }
+}
+
+/* Pinned: the showcase stays in the middle of the screen while the page scrolls past, and each
+   project gets its share of the scrolling (src/library/useScrollSteps.js). Only where all of it fits
+   on the screen. --rest is its height without the stage, which gives way on a low screen. */
+@media (min-width: 64rem) and (min-height: 40rem),
+  (min-width: 48rem) and (max-width: 63.99rem) and (min-height: 50rem),
+  (max-width: 47.99rem) and (min-height: 37.5rem) {
+  .showcase-track {
+    --room: calc(100svh - var(--header) - var(--tabs));
+    --stage: clamp(var(--least), calc(var(--room) - var(--rest) - 1rem), 22rem);
+  }
+  .showcase-track::after {
+    content: "";
+    display: block;
+    height: calc(var(--count) * 40svh);
+  }
+  .showcase {
+    position: sticky;
+    top: calc(var(--header) + (var(--room) - var(--rest) - var(--stage)) / 2);
+  }
+  .map {
+    max-height: 11rem;
+  }
+}
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .showcase-track {
+    --least: 18rem;
+    --rest: 16.9rem;
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) and (min-height: 50rem) {
+  .showcase-track {
+    --least: 18rem;
+    --rest: 26.6rem;
+  }
+}
+/* A phone has room for the list, the drawing, one line and the button. The rest is on the
+   project's own page. */
+@media (max-width: 47.99rem) and (min-height: 37.5rem) {
+  .showcase-track {
+    --least: 14rem;
+    --rest: 15.5rem;
+  }
+  .showcase {
+    --gap: 0.6rem;
+  }
+  .picker {
+    gap: 0.4rem;
+  }
+  .picker-tab {
+    min-height: 2.9rem;
+    padding: 0.25rem 0.7rem;
+  }
+  .picker-name {
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+  .stage-reveal {
+    inset-block-end: 2rem;
+    padding-top: 0.5rem;
+  }
+  .stage-foot {
+    height: 2rem;
+  }
+  .stage-info {
+    padding: 0.85rem 1.25rem 1rem;
+  }
+  .stage-line {
+    font-size: 1.125rem;
+  }
+  .stage-info .muted,
+  .stage-facts {
+    display: none;
+  }
+  .stage-info .btn {
+    margin-top: 0.75rem;
+  }
+  .demo-vouchers {
+    gap: 0.9rem;
+  }
+  .demo-agent {
+    gap: 0.75rem;
+  }
+  .demo-store {
+    gap: 0.6rem 1rem;
+  }
+  .demo-store .demo-result {
+    padding-block: 0.4rem;
+  }
+  .receipt {
+    padding-block: 0.4rem;
+  }
+  .receipt p {
+    padding-block: 0.2rem;
+  }
+  .receipt span {
+    display: none;
   }
 }

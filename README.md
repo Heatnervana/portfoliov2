@@ -12,9 +12,9 @@ can pick up and throw. The text sits in an ordinary page below the scene.
 | Stop | What is there |
 |---|---|
 | Home | Who I am, a short animation of how I build (spec, tests, code) and the AI tools I use. |
-| Projects | A list wired to a stage. Pick a project and a short animation acts out what it does, and its model lifts off the board. "View project" opens a walkthrough of how it works. The steps play in turn, or choose one. |
+| Projects | A list wired to a stage. Pick a project and a short animation acts out what it does, and its model lifts off the board. Scrolling moves through the projects one by one. "View project" opens a walkthrough of how it works. The steps play in turn, or choose one. |
 | Experience | Where I have worked, newest first, each with a small animation of the work, then my apps, IT support and degree. |
-| Method | How I build: AI-driven development in five steps, from the spec to a security audit and final check. Each step has a small drawing, and they play in turn. |
+| Method | How I build: AI-driven development in five steps, from the spec to a security audit and final check. Each step has a small drawing, and they play in turn. Choose a step to play it again. |
 | Toolkit | My skills as four stacked layers. Choosing a focus area sends a signal through them and lights the skills it uses. |
 | Contact | My links, and the kinds of work I am open to. A contact form takes the place of the drawing once there is an email address or form service. |
 

@@ -35,6 +35,11 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
   there from the start and never waits for them.
 - The board moves for under five seconds after you arrive, open the chip or point at a model. Then it
   rests.
+- In Method, pressing a step plays that step again. A line above the steps says so.
+- In Projects the list and its stage stay in place while scrolling goes from one project to the next, so
+  nobody has to find out that the list can be clicked. A click moves the scroll to match. On a screen too
+  low to show all of it, the page scrolls as usual. A phone shows the drawing, one line and the button.
+  The facts and tools are on the project's own page.
 - With "reduce motion" turned on, nothing moves by itself.
 
 - The chat slides in when it opens, and so does each reply. Replies show at once, with no fake typing.
