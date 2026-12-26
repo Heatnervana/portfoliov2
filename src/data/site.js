@@ -39,7 +39,68 @@ export const socials = [
 ];
 
 export const bio =
-  "I'm a Computer Engineering graduate and an AI-native developer. I also do hands-on IT support, including fixing network problems.";
+  "I'm a Computer Engineering graduate who builds software with AI coding agents. I also do hands-on IT support, including fixing network problems.";
+
+// Where I have worked, newest first. Shown in Experience and by the bot.
+//   id       also finds its drawing in src/components/JobDrawings.jsx
+//   kind     "Job" or "Internship"
+//   when     a year, or the months and the year
+//   location optional: the office or the town
+//   detail   optional: what else to say about it
+//   tasks    optional: what I did there, one line each
+//   length   optional: how long it lasted
+//   built    optional: a system I worked on there. tech is what it was made with,
+//            and project is the id of the project to open
+export const jobs = [
+  {
+    id: "ppa",
+    kind: "Job",
+    when: "2026",
+    place: "Philippine Ports Authority (PPA)",
+    location: "Port of Ozamiz, Port Area, Baybay Triunfo, Ozamiz City",
+    role: "Clerk IV",
+    detail:
+      "I also do IT support there. I scan the vouchers, rename the files and upload them to the system I developed.",
+    built: {
+      name: "Voucher Tracking System",
+      detail:
+        "I developed it with AI-driven development, using AI agents (Claude Code and Codex) and agent skills. Anyone in the office who needs a voucher can look it up and get a copy without asking me.",
+      project: "voucher-tracking",
+    },
+  },
+  {
+    id: "hofilena",
+    kind: "Job",
+    when: "March to July 2026",
+    place: "Hofileña Hospital",
+    location: "Pagadian City, Zamboanga del Sur",
+    role: "IT Staff",
+    tasks: [
+      "Managed the hospital's computers, network, CCTV and servers.",
+      "Installed, set up and maintained the Hospital Information System (HIS) and the Hospital Ancillary System (HAS).",
+      "Solved hardware and software problems for all departments, including the X-ray PCs.",
+      "Worked with the departments to improve IT support.",
+    ],
+  },
+  {
+    id: "pia",
+    kind: "Internship",
+    when: "2024",
+    place: "Philippine Information Agency (PIA)",
+    location: "Main office: PIA Building, Visayas Avenue, Diliman, Quezon City",
+    role: "IT support",
+    length: "360 hours over three months",
+    built: {
+      name: "Fleet Management System",
+      detail: "I helped develop this system for tracking vehicles.",
+      tech: ["HTML", "CSS", "JavaScript", "CodeIgniter"],
+    },
+  },
+];
+
+// Shown in Contact and by the bot.
+export const availability =
+  "I'm available for full-time roles, freelance, and collaborations.";
 
 // One part for each panel at the first stop, where it is acted out.
 export const statement = ["First the spec,", "then the tests,", "then I build with AI."];
@@ -47,7 +108,7 @@ export const statement = ["First the spec,", "then the tests,", "then I build wi
 // uses lists the skills each one lights up in the toolkit, by the names in skills below.
 export const focusAreas = [
   {
-    name: "AI-driven development with LLM coding agents",
+    name: "Development with AI coding agents",
     uses: ["Claude Code", "Codex", "MCP & skills", "Git"],
   },
   {
@@ -65,7 +126,7 @@ export const focusAreas = [
 ];
 
 export const method =
-  "AI-driven development means coding agents do much of the typing while I decide what gets built. The spec tells them what to make, the tests tell us both when it works, and I review the result.";
+  "Coding agents do much of the typing while I decide what gets built. The spec tells them what to make, the tests tell us both when it works, and I review the result.";
 
 // How a feature gets built, in order. The names also find the drawings in
 // src/components/BuildSteps.jsx.
@@ -83,17 +144,17 @@ export const workflow = [
   {
     name: "Build",
     detail:
-      "AI-driven development (AIDD): Claude Code and Codex write code with me, using agent skills and MCP tools.",
+      "Claude Code and Codex write code with me, using agent skills and MCP tools.",
   },
   {
     name: "Secure",
     detail:
-      "Security audit: AI-written code is checked for common flaws, risky dependencies and leaked secrets.",
+      "Security audit: I check AI-written code for common flaws, risky dependencies and leaked secrets.",
   },
   {
     name: "Check",
     detail:
-      "The result is tested and reviewed against the spec before it counts as done.",
+      "I test the result and review it against the spec before it counts as done.",
   },
 ];
 
@@ -103,7 +164,9 @@ export const workflow = [
 //   tagline    one line: what it does for someone
 //   summary    two or three sentences: the problem, and what you built
 //   facts      up to three specifics, e.g. { value: "40", label: "PCs supported" }
-//   kinds      the types of work it covers, shown instead of facts
+//   kinds      the types of work it covers, shown instead of facts, with a sample of each. Once a
+//              sample is built, set live to true. source is what a reply is based on. Only the bot on this site has a button to open it
+//   techTitle  optional: the heading over tech, instead of "Built with"
 //   steps      how it works from start to finish, in order. Each has a short title and a
 //              sentence. The title also finds its drawing in src/components/StepDrawings.jsx.
 //              A step without one shows its title instead
@@ -146,7 +209,7 @@ export const projects = [
         detail: "Deleted vouchers go to a recycle bin, and changes are kept in an activity history.",
       },
     ],
-    role: "Sole developer, AI-driven with Codex, SDD and TDD",
+    role: "Sole developer, with Claude Code, Codex, SDD and TDD",
     tech: ["Laravel", "PHP", "SQLite", "Tailwind CSS", "Vite", "Tesseract OCR"],
     image: null,
     liveUrl: null,
@@ -186,7 +249,7 @@ export const projects = [
         detail: "The receipt prints after saving, and the shift closes with a cash count.",
       },
     ],
-    role: "Sole developer, AI-driven with Claude Code, Spec Kit and TDD",
+    role: "Sole developer, with Claude Code, Spec Kit and TDD",
     tech: ["Electron", "React", "TypeScript", "SQLite", "Tailwind CSS"],
     image: null,
     liveUrl: null,
@@ -226,7 +289,7 @@ export const projects = [
         detail: "Save the route to the device and open it later without a connection.",
       },
     ],
-    role: "Sole developer, AI-driven with Codex and written specs",
+    role: "Sole developer, with Codex and written specs",
     tech: ["React Native", "Expo", "TypeScript", "SQLite", "Zod"],
     image: null,
     liveUrl: null,
@@ -234,24 +297,50 @@ export const projects = [
   {
     id: "ai-agents",
     name: "AI Agents",
-    category: "Chatbots, AI agents and RAG chatbots",
-    status: null,
+    category: "Chatbots, RAG chatbots and AI agents",
+    status: "one live, two planned",
     tagline: "Assistants that answer questions and get tasks done.",
     summary:
       "A chatbot talks with people. An AI agent goes further and uses tools to finish a task. A RAG chatbot looks things up in your own documents before it answers, so the reply comes from them and not from guesswork.",
     facts: [],
     kinds: [
       {
-        name: "Chatbots",
-        detail: "Answer common questions in plain language, at any hour.",
+        name: "Chatbot",
+        sample: {
+          name: "The bot on this site",
+          live: true,
+          detail:
+            "Answers questions about my work, typed in English or simple Taglish. It matches the words it knows to replies prepared in advance, so it does not use AI.",
+          ask: "Pwede ka ba i-hire?",
+          reply: availability,
+          tech: "JavaScript and React",
+        },
       },
       {
-        name: "AI agents",
-        detail: "Plan the steps and use tools through MCP to finish a task.",
+        name: "RAG chatbot",
+        sample: {
+          name: "Office Handbook Assistant",
+          live: false,
+          detail:
+            "Will answer staff questions about leave, forms and office rules. It will search the handbook first, then show the page each answer came from.",
+          ask: "How do I file for leave?",
+          reply: "Fill in the leave form and give it to your supervisor three days before.",
+          source: "Employee handbook, page 12",
+          tech: "Python, a language model and document search",
+        },
       },
       {
-        name: "RAG chatbots",
-        detail: "Search your files first, then answer from what they find.",
+        name: "AI agent",
+        sample: {
+          name: "IT Help Desk Agent",
+          live: false,
+          detail:
+            "Will take a report of a computer or network problem, run basic checks, suggest a fix and write the ticket. It will ask a person before it changes anything.",
+          ask: "The front desk PC has no internet.",
+          reply: "I checked: its network cable is unplugged. Plug it back in. Should I also write a ticket?",
+          source: "Checked the PC, the cable and the router",
+          tech: "Python, a language model and MCP tools",
+        },
       },
     ],
     steps: [
@@ -276,29 +365,51 @@ export const projects = [
         detail: "If it can't find an answer, it says so and passes the question to a person.",
       },
     ],
-    role: "Sole developer, AI-driven with Claude Code",
-    tech: ["LLMs", "RAG", "MCP", "Agent skills", "Python"],
+    role: "Sole developer, with Claude Code",
+    techTitle: "Tools, used and planned",
+    tech: ["JavaScript", "React", "Python", "LLMs", "RAG", "MCP"],
     image: null,
     liveUrl: null,
   },
 ];
 
-// The 16 chips at the Toolkit stop.
+// The 16 chips at the Toolkit stop. One that is also in aiTools shows the logo from there.
 export const skills = [
-  { name: "Claude Code", category: "AI" },
-  { name: "Codex", category: "AI" },
-  { name: "MCP & skills", category: "AI" },
-  { name: "RAG", category: "AI" },
-  { name: "JavaScript", category: "Web" },
-  { name: "React", category: "Web" },
-  { name: "Node.js", category: "Web" },
-  { name: "REST APIs", category: "Web" },
-  { name: "Python", category: "Code and data" },
-  { name: "SQL", category: "Code and data" },
-  { name: "AI / ML", category: "Code and data" },
-  { name: "Git", category: "Code and data" },
-  { name: "IT Support", category: "IT" },
-  { name: "Networking", category: "IT" },
-  { name: "Linux", category: "IT" },
-  { name: "Troubleshooting", category: "IT" },
+  { name: "Claude Code", category: "AI", logo: "/logos/claude-code.svg" },
+  { name: "Codex", category: "AI", logo: "/logos/codex.svg" },
+  { name: "MCP & skills", category: "AI", logo: "/logos/mcp.svg" },
+  { name: "RAG", category: "AI", logo: "/logos/rag.svg" },
+  { name: "JavaScript", category: "Web", logo: "/logos/javascript.svg" },
+  { name: "React", category: "Web", logo: "/logos/react.svg" },
+  { name: "Node.js", category: "Web", logo: "/logos/nodejs.svg" },
+  { name: "REST APIs", category: "Web", logo: "/logos/rest-api.svg" },
+  { name: "Python", category: "Code and data", logo: "/logos/python.svg" },
+  { name: "SQL", category: "Code and data", logo: "/logos/sql.svg" },
+  { name: "AI / ML", category: "Code and data", logo: "/logos/ai-ml.svg" },
+  { name: "Git", category: "Code and data", logo: "/logos/git.svg" },
+  { name: "IT Support", category: "IT", logo: "/logos/it-support.svg" },
+  { name: "Networking", category: "IT", logo: "/logos/networking.svg" },
+  { name: "Linux", category: "IT", logo: "/logos/linux.svg" },
+  { name: "Troubleshooting", category: "IT", logo: "/logos/troubleshooting.svg" },
+];
+
+// The rest of the Experience section, also told by the bot.
+//   projects  optional: projects to open
+//   go        optional: a button to another section
+export const experience = [
+  {
+    name: "Software",
+    detail:
+      "Built three apps on my own with AI coding agents: a web app, a Windows desktop app and a mobile app.",
+    projects: projects.filter(({ id }) => id !== "ai-agents"),
+  },
+  {
+    name: "IT support",
+    detail: "Hands-on support, including fixing network problems.",
+    go: { label: "See my IT skills", stop: "skills" },
+  },
+  {
+    name: "Education",
+    detail: "Computer Engineering graduate.",
+  },
 ];

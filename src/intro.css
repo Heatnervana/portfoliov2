@@ -65,6 +65,8 @@
 @media (min-width: 60rem) {
   #hero .stop-inner {
     grid-template-columns: 1.4fr 1fr;
+    /* Keeps the buttons right under the title when About me is longer. */
+    grid-template-rows: auto 1fr;
   }
   .intro-about {
     grid-area: 1 / 2 / span 2;
@@ -115,9 +117,7 @@
 .run-dark {
   container-type: inline-size;
   border-color: var(--ink);
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 0.13) 1px, transparent 1.5px) 0 0 / 22px 22px,
-    var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 .run-list {
@@ -193,8 +193,8 @@
   gap: 0.35rem;
   overflow: hidden;
   font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
-  /* The longest line is 22em wide, so it always fits the panel. */
-  font-size: min(0.875rem, 4.5cqi);
+  /* The longest line is 28 characters, or 17em, so it always fits the panel. */
+  font-size: min(0.9375rem, 5.85cqi);
   line-height: 1.65;
 }
 
@@ -250,26 +250,10 @@
   }
 }
 .run-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.35rem;
+  margin-top: 0.75rem;
   color: var(--muted);
   font-size: 0.9375rem;
   line-height: 1.35;
-}
-.run-foot button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  color: var(--ink);
-  font-weight: 600;
-}
-.run-foot button:hover {
-  color: var(--copper);
 }
 @media (min-width: 64rem) {
   .run-panels {

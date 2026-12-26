@@ -1,5 +1,8 @@
 import { useEffect } from "react";
+import { AskPanel } from "../components/AskPanel";
 import { ContactStop } from "../components/ContactStop";
+import { ExperienceStop } from "../components/ExperienceStop";
+import { Footer } from "../components/Footer";
 import { IntroStop } from "../components/IntroStop";
 import { MethodStop } from "../components/MethodStop";
 import { ProjectsStop } from "../components/ProjectsStop";
@@ -29,10 +32,13 @@ export const Home = () => {
       <main id="main" tabIndex={-1} className="relative outline-none">
         <IntroStop />
         <ProjectsStop />
+        <ExperienceStop />
         <MethodStop />
         <ToolkitStop />
         <ContactStop />
       </main>
+      <Footer />
+      <AskPanel />
     </>
   );
 };

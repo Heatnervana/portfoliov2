@@ -1,15 +1,16 @@
 import { aiTools } from "../data/site";
-import { useSeen } from "../library/useSeen";
+import { useVisit } from "../library/useVisit";
 
 // The tools, plugged into one trace. Each lands as the signal reaches its pad.
 export const ToolBus = () => {
-  const [ref, seen] = useSeen();
+  const [ref, { visit, playing }] = useVisit("hero");
   return (
-    <div ref={ref} className={`bus plays ${seen ? "is-playing" : ""}`}>
-      <span className="bus-trace" aria-hidden="true">
+    <div ref={ref} className={`bus plays ${playing ? "is-playing" : ""}`}>
+      {/* New keys put the trace and the tools back at the beginning. */}
+      <span key={`trace-${visit}`} className="bus-trace" aria-hidden="true">
         <span />
       </span>
-      <ul style={{ "--count": aiTools.length }}>
+      <ul key={visit} style={{ "--count": aiTools.length }}>
         {aiTools.map(({ name, logo }, i) => (
           <li key={name} style={{ "--at": `${0.12 + i * 0.13}s` }}>
             <span className="bus-pad pop" aria-hidden="true" />

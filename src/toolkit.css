@@ -3,23 +3,11 @@
   --gap: 1.35rem;
   margin-top: 2.25rem;
 }
-.kit-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem;
-}
 .kit-title {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
-}
-.kit .play-button {
-  flex: none;
-}
-.kit .play-button:hover {
-  color: var(--copper);
 }
 
 /* The focus areas. The bar along the bottom of the current one is the clock.
@@ -80,7 +68,7 @@
   }
 }
 
-/* The layers. They land from the bottom up. */
+/* The layers. The hard edge below each is its thickness: they lie on top of each other. */
 .layers {
   display: grid;
   gap: var(--gap);
@@ -92,13 +80,6 @@
   border-radius: 12px;
   background: var(--board);
   box-shadow: 0 6px 0 #b9c1cd;
-  animation: layer-in 0.6s var(--drop) cubic-bezier(0.3, 1.2, 0.5, 1) both;
-}
-@keyframes layer-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4.5rem);
-  }
 }
 .layer-name {
   padding: 0.4rem 0.9rem;
@@ -123,16 +104,14 @@
   align-items: center;
   gap: 0.4rem;
   min-height: 2.75rem;
-  padding: 0.35rem;
-  border: 1px solid #c3cad5;
+  padding: 0.35rem 0.6rem;
   border-radius: 8px;
   background: var(--board);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
   transition:
     background-color 0.25s,
-    border-color 0.25s,
     color 0.25s,
     transform 0.35s var(--swift);
   transition-delay: var(--at, 0s);
@@ -145,14 +124,12 @@
   height: 1.6rem;
   border-radius: 6px;
   background: #fff;
-  color: var(--copper);
 }
 .part-icon > * {
   width: 1.25rem;
   height: 1.25rem;
 }
 .part.is-lit {
-  border-color: var(--copper);
   background: var(--copper);
   color: #fff;
   transform: translateY(-3px);
@@ -210,6 +187,10 @@
     grid-template-columns: 1fr;
     gap: 0.8rem 0.5rem;
   }
+  /* So short, a grey one would look like a dash before the name. */
+  .trace-across:not(.is-lit) {
+    visibility: hidden;
+  }
   .layer-parts > li + li > .trace-across {
     bottom: 100%;
     left: 1.4rem;
@@ -224,7 +205,13 @@
 /* Phones: two in a row. It crosses to the second, then drops to the pair below. */
 @media (min-width: 22.4rem) and (max-width: 43.99rem) {
   .layer-parts {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* The longest name fits half a row, so the columns line up from layer to layer. */
+  .part {
+    gap: 0.25rem;
+    padding-inline: 0.3rem;
+    font-size: 0.875rem;
   }
   .layer-parts > li:nth-child(even) > .trace-across {
     top: calc(50% - 2px);

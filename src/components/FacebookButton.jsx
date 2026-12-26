@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { socials } from "../data/site";
 import "../facebook.css";
 
@@ -33,6 +32,5 @@ export const FacebookCard = () =>
         <strong>Find me on Facebook</strong>
         <small>{url.split("/").pop()}</small>
       </span>
-      <ArrowUpRight size={22} aria-hidden="true" />
     </a>
   ) : null;

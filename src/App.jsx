@@ -1,16 +1,14 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom"  // Importing BrowserRouter for routing
-import { Home } from "./pages/Home"              // Importing Home component
-import { NotFound } from "./pages/NotFound"      // Importing NotFound component
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { Home } from "./pages/Home"
+import { NotFound } from "./pages/NotFound"
 
-function App() {  // Main App component
-  
-
+function App() {
   return (
     <>
       <BrowserRouter>
       <Routes>
-        <Route index element={<Home />} />                  {/* Route for Home component */}
-        <Route path="*" element={<NotFound />} />           {/* Route for NotFound component */}
+        <Route index element={<Home />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       </BrowserRouter>
     </>

@@ -59,9 +59,7 @@
   position: relative;
   height: 22rem;
   overflow: hidden;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 0.13) 1px, transparent 1.5px) 0 0 / 22px 22px,
-    var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 .stage-reveal {
@@ -97,24 +95,6 @@
   padding: 0 0.5rem 0 1.25rem;
   color: #b8c1cf;
   font-size: 0.875rem;
-}
-.stage-foot button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  padding-inline: 0.75rem;
-  border-radius: 8px;
-  color: #fff;
-  font-weight: 600;
-}
-.stage-foot button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.stage-foot button:focus-visible {
-  outline-color: #7c9dff;
-  outline-offset: -4px;
 }
 /* Every project is laid out in the same place, so the page keeps its height between them. */
 .stage-infos {
@@ -634,7 +614,7 @@
   font-weight: 600;
 }
 .doc-other {
-  opacity: 0.4;
+  opacity: 0.6;
   animation: dim 0.4s var(--at) ease both;
 }
 .doc-found {

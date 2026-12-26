@@ -60,17 +60,10 @@
   color: #b9c1cd;
   font-size: 0.875rem;
 }
-.facebook-card > :last-child {
-  flex: none;
-  color: #7c9dff;
-  transition: transform 0.35s var(--swift);
-}
 @media (hover: hover) {
-  .btn-facebook:hover .facebook-logo {
+  .btn-facebook:hover .facebook-logo,
+  .facebook-card:hover .facebook-logo {
     transform: scale(1.12) rotate(-6deg);
-  }
-  .facebook-card:hover > :last-child {
-    transform: translate(3px, -3px);
   }
   .btn-facebook:hover::before,
   .facebook-card:hover::before {

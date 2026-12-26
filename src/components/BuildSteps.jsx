@@ -1,8 +1,7 @@
-import { Bug, Check, KeyRound, Lock, Package, ShieldCheck, Split, X } from "lucide-react";
-import { useState } from "react";
+import { Check, Lock, X } from "lucide-react";
 import { aiTools, workflow } from "../data/site";
 import { useSeen } from "../library/useSeen";
-import { PlayButton } from "./PlayButton";
+import { useVisit } from "../library/useVisit";
 import "../method.css";
 
 // Each step has a small drawing, found by its name in workflow. One feature goes through all five:
@@ -34,9 +33,7 @@ const Specify = () => (
         </li>
       ))}
     </Rows>
-    <Foot start={1.15}>
-      <Split size={16} strokeWidth={2.5} />3 tasks
-    </Foot>
+    <Foot start={1.15}>3 tasks</Foot>
   </>
 );
 
@@ -95,21 +92,14 @@ const Build = () => (
   </>
 );
 
-const checks = [
-  { name: "Flaws", Icon: Bug },
-  { name: "Dependencies", Icon: Package },
-  { name: "Secrets", Icon: KeyRound },
-];
+const checks = ["Flaws", "Dependencies", "Secrets"];
 
 const Secure = () => (
   <>
     <Rows>
       {checks.map((check, i) => (
-        <li key={check.name} className="slide" style={at(0.2 + i * 0.1)}>
-          <span className="flow-icon">
-            <check.Icon size={15} strokeWidth={2.25} />
-          </span>
-          <span className="flow-word">{check.name}</span>
+        <li key={check} className="slide" style={at(0.2 + i * 0.1)}>
+          <span className="flow-word">{check}</span>
           <span className="flow-tick pop" style={at(0.6 + i * 0.18)}>
             <Check size={15} strokeWidth={3.5} />
           </span>
@@ -117,10 +107,7 @@ const Secure = () => (
       ))}
     </Rows>
     <span className="flow-scan" style={at(0.4)} />
-    <Foot start={1.2}>
-      <ShieldCheck size={16} strokeWidth={2.5} />
-      All clear
-    </Foot>
+    <Foot start={1.2}>All clear</Foot>
   </>
 );
 
@@ -144,11 +131,14 @@ const Finish = () => (
 
 const drawings = { Specify, Test, Build, Secure, Check: Finish };
 
-const Step = ({ name, detail, index, onDone }) => {
-  const [ref, inView] = useSeen({ once: false });
+const Step = ({ name, detail, index, playing }) => {
+  const [ref, inView] = useSeen();
   const Drawing = drawings[name];
   return (
-    <li className={`flow-step plays ${inView ? "is-playing" : ""}`} style={{ "--i": index }}>
+    <li
+      className={`flow-step plays ${playing && inView ? "is-playing" : ""}`}
+      style={{ "--i": index }}
+    >
       <span className="flow-number" aria-hidden="true">
         {index + 1}
       </span>
@@ -157,7 +147,6 @@ const Step = ({ name, detail, index, onDone }) => {
       </span>
       <div ref={ref} className={`flow-card ${name === "Build" ? "is-dark" : ""}`} aria-hidden="true">
         {Drawing && <Drawing />}
-        <span className="flow-clock" onAnimationEnd={onDone} />
       </div>
       <h3 className="small-title">{name}</h3>
       <p className="muted mt-1">{detail}</p>
@@ -166,29 +155,19 @@ const Step = ({ name, detail, index, onDone }) => {
 };
 
 export const BuildSteps = ({ intro }) => {
-  const [{ run, done, paused }, setState] = useState({ run: 0, done: 0, paused: false });
-  const mode = done >= workflow.length ? "ended" : paused ? "paused" : "playing";
-
-  const toggle = () =>
-    setState((state) =>
-      mode === "ended"
-        ? { run: state.run + 1, done: 0, paused: false }
-        : { ...state, paused: !state.paused },
-    );
-  const onDone = () => setState((state) => ({ ...state, done: state.done + 1 }));
+  const [ref, { visit, playing }] = useVisit("about", { threshold: 0 });
 
   return (
     <>
-      <div className="flow-head">
-        <p className="lead">{intro}</p>
-        <PlayButton mode={mode} onClick={toggle} />
+      <p className="lead">{intro}</p>
+      <div ref={ref}>
+        {/* A new key puts the steps back at the beginning. */}
+        <ol key={visit} className="flow">
+          {workflow.map(({ name, detail }, i) => (
+            <Step key={name} name={name} detail={detail} index={i} playing={playing} />
+          ))}
+        </ol>
       </div>
-      {/* A new key plays the steps from the beginning. */}
-      <ol key={run} className={`flow ${paused ? "is-paused" : ""}`}>
-        {workflow.map(({ name, detail }, i) => (
-          <Step key={name} name={name} detail={detail} index={i} onDone={onDone} />
-        ))}
-      </ol>
     </>
   );
 };

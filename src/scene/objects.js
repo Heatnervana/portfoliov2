@@ -410,14 +410,15 @@ function agent(rig, { pins: extras = true } = {}) {
     );
   }
 
-  return (time) => {
+  return (time, { resting }) => {
     const nod = wave(time, 1.3) * 0.05;
     const look = wave(time, 0.6) * 0.16;
     for (const name of ["head", "eyes"]) {
       rig.piece(name).rotation.y = look;
       rig.piece(name).position.y = HEAD + nod + (name === "eyes" ? 0.14 : 0);
     }
-    rig.piece("eyes").scale.y = time % 3.6 < 0.14 ? 0.12 : 1;
+    // Never at rest with its eyes shut.
+    rig.piece("eyes").scale.y = !resting && time % 3.6 < 0.14 ? 0.12 : 1;
     if (!extras) return;
     for (let i = 0; i < 3; i += 1) {
       rig.piece(`dot${i}`).position.y = 4.12 + Math.max(0, wave(time, 4, -i * 0.7)) * 0.2;
@@ -619,6 +620,42 @@ function envelope(rig) {
   };
 }
 
+// An ID badge on its strap. The photo is a chip.
+function badge(rig) {
+  rig.piece("card", [0, 0.25, 0], [-0.08, 0, 0]);
+  rig.add("card", box(3.2, 3.5, 0.16), { at: [0, 1.75, 0] });
+  rig.add("card", box(3.2, 0.6, 0.2), { at: [0, 3.2, 0], tone: "copper" });
+  rig.add("card", box(0.9, 0.16, 0.24), { at: [0, 3.24, 0], tone: "ink" });
+  rig.add("card", box(1.4, 1.4, 0.3), { at: [0, 1.95, 0.05], tone: "ink" });
+  for (const side of [-1, 1]) {
+    for (let i = -1; i <= 1; i += 1) {
+      rig.add("card", box(0.22, 0.16, 0.12), {
+        at: [side * 0.81, 1.95 + i * 0.42, 0.1],
+        tone: "copper",
+      });
+    }
+    // The strap runs up from the clip on both sides.
+    rig.add("card", box(0.3, 1.5, 0.06), {
+      at: [side * 0.42, 4.6, 0],
+      turn: [0, 0, -side * 0.5],
+      tone: "copper",
+    });
+  }
+  rig.add("card", box(0.4, 0.75, 0.2), { at: [0, 3.7, 0], tone: "ink" });
+  rig.decal("card", textTexture("JP", { width: 256, height: 160 }), 1.2, 0.75, {
+    at: [0, 1.95, 0.21],
+    tone: "mask",
+  });
+  rig.add("card", box(2.8, 0.75, 0.24), { at: [0, 0.62, 0], tone: "ink" });
+  rig.decal("card", textTexture("IT Support", { width: 512, height: 130 }), 2.6, 0.66, {
+    at: [0, 0.62, 0.13],
+    tone: "mask",
+  });
+  return (time) => {
+    rig.piece("card").rotation.y = wave(time, 0.9) * 0.2;
+  };
+}
+
 // The projects in miniature, each on its own block. SLOT is the space each one gets.
 export const SLOT = 2.3;
 export const SHOWCASE = [
@@ -657,6 +694,7 @@ export const objects = {
   "tindahan-pos": { build: store, height: 5.7, dots: 17000 },
   "sakay-lakad": { build: jeepney, height: 4, dots: 15000 },
   "ai-agents": { build: agent, height: 5.2, dots: 16000 },
+  experience: { build: badge, height: 5.4, dots: 14000 },
   about: { build: method, height: 4.8, dots: 13000 },
   skills: { build: toolkit, height: 4.7, dots: 6000 },
   contact: { build: envelope, height: 5.2, dots: 14000 },

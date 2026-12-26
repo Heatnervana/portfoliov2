@@ -372,6 +372,10 @@ export async function createBoard(canvas, { still, onChip }) {
   let last = performance.now();
   let disposed = false;
   let distance = 20;
+  // The scene moves for a few seconds, then comes to rest, so it never pulls at a reader's eye.
+  const REST = 3.4;
+  let awake = 0;
+  let woken = "";
   const band = { top: 0, bottom: 0 };
 
   const resize = () => {
@@ -413,9 +417,14 @@ export async function createBoard(canvas, { still, onChip }) {
     const passed = clamp01((now - last) / 250) * 0.25;
     const delta = Math.min(0.05, passed);
     last = now;
-    if (!still) shared.uTime.value += delta;
-    const time = still ? 2.4 : shared.uTime.value;
     const { position, toolsOpen, preview } = journey;
+    // Arriving somewhere, opening the chip or pointing at a model wakes the scene.
+    const cause = [Math.round(position), journey.project, toolsOpen, picked].join();
+    awake = cause === woken ? awake + passed : 0;
+    woken = cause;
+    const pace = 1 - ease(clamp01((awake - REST) / 1.2));
+    if (!still) shared.uTime.value += delta * pace;
+    const time = still ? 2.4 : shared.uTime.value;
     // The model under the pointer lifts, or else the one the showcase below is about.
     const lifted = picked >= 0 ? picked : SHOWCASE.findIndex(({ id }) => id === preview);
 
@@ -459,7 +468,7 @@ export async function createBoard(canvas, { still, onChip }) {
       station.push += ((away < 0.2 ? 1 : 0) - station.push) * 0.08;
       rig.uniforms.uPush.value = station.push;
       if (!rig.root.visible) return;
-      const turn = move(time, { toolsOpen, picked: lifted })?.turn ?? 0;
+      const turn = move(time, { toolsOpen, picked: lifted, resting: pace < 0.5 })?.turn ?? 0;
       rig.root.rotation.y = turn + sway.x * 0.5 + (still ? 0 : Math.sin(time * 0.5) * 0.05);
     });
     letters.focus(standing);
@@ -506,7 +515,7 @@ export async function createBoard(canvas, { still, onChip }) {
   // The letters of a name can be picked up. A finger gets a little room for error.
   const root = document.documentElement;
   const taken = (event) =>
-    event.target.closest?.("header, nav, [data-panel]");
+    event.target.closest?.("header, nav, footer, [data-panel]");
   const slopOf = (event) => (event.pointerType === "mouse" ? 0 : 14);
   let dropped = 0;
   const pressed = { x: 0, y: 0 };

@@ -1,14 +1,4 @@
 /* The Method section. Colours come from src/index.css, shared motion from src/playback.css. */
-.flow-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-}
-.flow-head .play-button:hover {
-  color: var(--copper);
-}
 
 /* The steps: a list on narrow screens, a row on wide ones. */
 .flow {
@@ -73,11 +63,6 @@
   from {
     scale: var(--shut);
   }
-}
-.flow-clock {
-  position: absolute;
-  visibility: hidden;
-  animation: clock var(--length) var(--base) linear both;
 }
 
 /* The drawings */
@@ -285,12 +270,8 @@
     height: 3px;
   }
 }
-/* Narrow cards: the names of the checks need the room. */
 @media (min-width: 60rem) and (max-width: 74.99rem) {
   .flow-card {
     padding-inline: 0.8rem;
-  }
-  .flow-rows:has(.flow-word) .flow-icon {
-    display: none;
   }
 }

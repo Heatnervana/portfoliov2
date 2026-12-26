@@ -1,0 +1,205 @@
+/* The drawings in the Experience section, and the trace beside them. Colours come from
+   src/index.css, shared motion and its rules from src/playback.css. */
+.job-art svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.job-art .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.job-art text {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 650;
+}
+.art-white {
+  fill: #fff;
+}
+.art-blue,
+.art-scan,
+.art-pin {
+  fill: var(--copper);
+}
+.art-line {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Covers the wire that ends behind it. */
+.art-ink {
+  fill: var(--ink);
+}
+.art-print {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.art-check,
+.art-fault path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-pin {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* Wires: grey, with a blue one on top that grows when the signal comes through. */
+.art-wire {
+  fill: none;
+  stroke: #4a5362;
+  stroke-width: 4;
+}
+.art-wire.is-live {
+  stroke: var(--copper);
+  stroke-dasharray: 1;
+  animation: art-wire var(--for) var(--at) linear both;
+}
+@keyframes art-wire {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.art-scan {
+  opacity: 0;
+  animation: art-scan var(--for) var(--at) ease-in-out both;
+}
+@keyframes art-scan {
+  from {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(98px);
+  }
+}
+/* What is over by the end: the first file name, and the fault on the X-ray PC. */
+.job-art .art-old,
+.art-fault {
+  opacity: 0;
+}
+.job-art .art-old {
+  animation: art-old 0.05s var(--at) linear both;
+}
+@keyframes art-old {
+  from {
+    opacity: 1;
+  }
+}
+.art-fault {
+  animation: art-fault 1.15s var(--at) linear;
+}
+.art-fault circle {
+  fill: var(--danger);
+}
+@keyframes art-fault {
+  0%,
+  26%,
+  52%,
+  100% {
+    opacity: 1;
+  }
+  13%,
+  39% {
+    opacity: 0.35;
+  }
+}
+
+.art-road {
+  fill: none;
+  stroke: #2b323e;
+  stroke-width: 26;
+}
+.art-wire.is-route {
+  --at: 0.4s;
+  --for: 2.6s;
+}
+.art-ring {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 4;
+}
+.art-van.is-first {
+  transform: translate(244px, 48px);
+  animation: van-first 2.6s 0.4s linear both;
+}
+.art-van.is-second {
+  transform: translate(136px, 126px) rotate(180deg);
+  animation: van-second 2.6s 0.4s linear both;
+}
+/* The stops are where the corners fall along the route, so the van stays at the end of its line. */
+@keyframes van-first {
+  from {
+    transform: translate(22px, 126px) rotate(0deg);
+  }
+  14% {
+    transform: translate(64px, 126px) rotate(0deg);
+  }
+  19.3% {
+    transform: translate(72px, 118px) rotate(-90deg);
+  }
+  40% {
+    transform: translate(72px, 56px) rotate(-90deg);
+  }
+  45.3% {
+    transform: translate(80px, 48px) rotate(0deg);
+  }
+}
+@keyframes van-second {
+  from {
+    transform: translate(262px, 126px) rotate(180deg);
+  }
+}
+
+/* The trace from one job to the next. */
+.job-trace {
+  position: absolute;
+  top: 2.15rem;
+  bottom: -2.15rem;
+  left: 0;
+  width: 4px;
+  background: #4a5362;
+}
+.jobs > li:last-child > .job-trace {
+  background: none;
+}
+.job-trace > span {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: top;
+  animation: job-trace 1.6s 1.2s var(--swift) both;
+}
+.jobs > li:last-child > .job-trace > span {
+  display: none;
+}
+@keyframes job-trace {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* The pad where a job sits on it. */
+.job-trace::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  left: -6px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--copper);
+  animation: pop 0.5s 0.1s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+}

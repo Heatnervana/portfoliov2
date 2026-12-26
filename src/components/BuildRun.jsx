@@ -1,7 +1,6 @@
-import { Check, RotateCcw, X } from "lucide-react";
-import { useState } from "react";
+import { Check, X } from "lucide-react";
 import { statement } from "../data/site";
-import { useSeen } from "../library/useSeen";
+import { useVisit } from "../library/useVisit";
 import "../intro.css";
 
 // The statement, acted out: one small, made-up feature goes from spec to tests to code, and back
@@ -11,10 +10,10 @@ const at = (start, more) => ({ "--at": `${start}s`, ...more });
 const spec = ["Find a voucher by its number", "Only for people signed in", "Say so if there is none"];
 const tests = ["finds it by number", "turns guests away", "handles no match"];
 const code = [
-  "function findVoucher(user, number) {",
-  '  if (!user) return "Sign in first";',
-  "  const found = vouchers.get(number);",
-  '  return found ?? "No voucher found";',
+  "function find(user, id) {",
+  "  if (!user) return SIGN_IN;",
+  "  return vouchers.get(id)",
+  "    ?? NOT_FOUND;",
   "}",
 ];
 
@@ -90,13 +89,12 @@ const panels = [
 ];
 
 export const BuildRun = () => {
-  const [ref, seen] = useSeen();
-  const [run, setRun] = useState(0);
+  const [ref, { visit, playing }] = useVisit("hero");
 
   return (
-    <div ref={ref} className={`run plays ${seen ? "is-playing" : ""}`}>
-      {/* A new key starts it again from the beginning. */}
-      <ol key={run} className="run-panels">
+    <div ref={ref} className={`run plays ${playing ? "is-playing" : ""}`}>
+      {/* A new key puts it back at the beginning. */}
+      <ol key={visit} className="run-panels">
         {panels.map((panel, i) => (
           <li key={statement[i]} className="run-step">
             <p className="run-phrase" style={at(panel.start)}>
@@ -114,13 +112,9 @@ export const BuildRun = () => {
           </li>
         ))}
       </ol>
-      <div className="run-foot">
-        <span>Illustration: one small feature, from idea to passing tests</span>
-        <button type="button" onClick={() => setRun((n) => n + 1)}>
-          <RotateCcw size={16} aria-hidden="true" />
-          Replay
-        </button>
-      </div>
+      <p className="run-foot">
+        Illustration: one small feature, from idea to passing tests
+      </p>
     </div>
   );
 };

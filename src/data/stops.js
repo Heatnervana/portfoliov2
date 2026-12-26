@@ -5,6 +5,7 @@
 export const stops = [
   { id: "hero", label: "Home", print: ["John Patrick", "Yadao"] },
   { id: "projects", label: "Projects", print: ["My", "Projects"] },
+  { id: "experience", label: "Experience", print: ["My", "Experience"] },
   { id: "about", label: "Method", print: ["How I", "Build"] },
   { id: "skills", label: "Toolkit", print: ["The", "Toolkit"] },
   { id: "contact", label: "Contact", print: ["Say", "Hello"] },

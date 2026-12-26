@@ -188,13 +188,6 @@
   inset: 0 0 auto;
   height: 3px;
   background: var(--copper);
-  transform-origin: left;
-  animation: hang 0.8s var(--at) var(--swift) both;
-}
-@keyframes hang {
-  from {
-    transform: scaleX(0);
-  }
 }
 .highlights dt {
   font-size: 1.75rem;
@@ -294,7 +287,7 @@
   }
 }
 .faded {
-  opacity: 0.45;
+  opacity: 0.65;
   animation: dim 0.35s var(--at) ease both;
 }
 .option {
@@ -688,4 +681,86 @@
   border-radius: 0.5em;
   background: var(--copper);
   font-weight: 650;
+}
+
+/* One example of each kind of assistant. A solid line is live, a dashed one is still planned. */
+.samples {
+  margin-top: 3rem;
+}
+.samples ul {
+  display: grid;
+  gap: 2.5rem 2rem;
+}
+.samples li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 3px dashed var(--control);
+}
+.samples .is-live {
+  border-top: 3px solid var(--copper);
+}
+.sample-kind {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  color: var(--muted);
+}
+.sample-kind strong {
+  color: var(--ink);
+}
+.is-live .sample-kind strong {
+  color: var(--copper);
+}
+.samples h4 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+/* The same bubbles as in the chat with the bot. */
+.sample-chat {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 26rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.sample-chat figcaption,
+.sample-source {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.sample-ask,
+.sample-reply {
+  max-width: 92%;
+  padding: 0.5rem 0.85rem;
+}
+.sample-ask {
+  justify-self: end;
+  border-radius: 12px 12px 2px;
+  background: var(--copper);
+  color: #fff;
+  font-weight: 600;
+}
+.sample-reply {
+  justify-self: start;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 12px 2px;
+  background: var(--board);
+}
+.sample-source {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+/* The live one gets more room than the plans. */
+@media (min-width: 64rem) {
+  .samples ul {
+    grid-template-columns: 1.25fr 1fr 1fr;
+  }
 }

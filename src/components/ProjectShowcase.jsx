@@ -1,13 +1,15 @@
-import { ArrowRight, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/site";
 import { journey, previewProject, visitProject } from "../library/journey";
-import { useSeen } from "../library/useSeen";
+import { useVisit } from "../library/useVisit";
 import { ProjectDemo } from "./ProjectDemos";
 import "../showcase.css";
 
 const highlightsOf = ({ facts, kinds = [] }) =>
-  facts.length ? facts : kinds.map(({ name, detail }) => ({ value: name, label: detail }));
+  facts.length ? facts : kinds.map(({ name, sample }) => ({
+        value: name,
+        label: `${sample.live ? "Live" : "Planned"}: ${sample.name}`,
+      }));
 
 const Info = ({ project, chosen }) => (
   <div className={`stage-info ${chosen ? "is-chosen" : ""}`}>
@@ -21,7 +23,6 @@ const Info = ({ project, chosen }) => (
         aria-label={`View project: ${project.name}`}
       >
         View project
-        <ArrowRight size={18} aria-hidden="true" />
       </button>
     </div>
     <dl className="stage-facts">
@@ -41,7 +42,7 @@ export const ProjectShowcase = () => {
     Math.max(0, projects.findIndex(({ id }) => id === journey.preview)),
   );
   const [run, setRun] = useState(0);
-  const [stage, seen] = useSeen();
+  const [stage, { visit, playing }] = useVisit("projects");
   const tabs = useRef([]);
   const project = projects[index];
 
@@ -68,7 +69,7 @@ export const ProjectShowcase = () => {
   };
 
   return (
-    <div className={`showcase plays ${seen ? "is-playing" : ""}`} style={{ "--chosen": index }}>
+    <div className={`showcase plays ${playing ? "is-playing" : ""}`} style={{ "--chosen": index }}>
       <div
         role="tablist"
         aria-label="Projects"
@@ -108,17 +109,13 @@ export const ProjectShowcase = () => {
       >
         <div ref={stage} className="stage">
           {/* A new key starts the drawing again, and drops whatever was still playing. */}
-          <div key={run} className="stage-reveal">
+          <div key={`${visit}-${run}`} className="stage-reveal">
             <ProjectDemo project={project} />
           </div>
-          <span key={`sweep-${run}`} className="stage-sweep" aria-hidden="true" />
+          <span key={`sweep-${visit}-${run}`} className="stage-sweep" aria-hidden="true" />
           {!project.image && (
             <div className="stage-foot">
               <span>Illustration of how it works</span>
-              <button type="button" onClick={() => setRun((n) => n + 1)}>
-                <RotateCcw size={16} aria-hidden="true" />
-                Replay
-              </button>
             </div>
           )}
         </div>

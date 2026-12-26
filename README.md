@@ -12,19 +12,29 @@ can pick up and throw. The text sits in an ordinary page below the scene.
 | Stop | What is there |
 |---|---|
 | Home | Who I am, a short animation of how I build (spec, tests, code) and the AI tools I use. |
-| Projects | A list wired to a stage. Pick a project and a short animation acts out what it does, and its model lifts off the board. "View project" opens a walkthrough that plays how it works, step by step. |
-| Method | How I build: AI-driven development in five steps, from the spec to a security audit and final check. Each step has a small drawing that plays in turn. |
-| Toolkit | My skills as four stacked layers. Each focus area sends a signal through them and lights the skills it uses. |
+| Projects | A list wired to a stage. Pick a project and a short animation acts out what it does, and its model lifts off the board. "View project" opens a walkthrough of how it works. The steps play in turn, or choose one. |
+| Experience | Where I have worked, newest first, each with a small animation of the work, then my apps, IT support and degree. |
+| Method | How I build: AI-driven development in five steps, from the spec to a security audit and final check. Each step has a small drawing, and they play in turn. |
+| Toolkit | My skills as four stacked layers. Choosing a focus area sends a signal through them and lights the skills it uses. |
 | Contact | My links, and the kinds of work I am open to. A contact form takes the place of the drawing once there is an email address or form service. |
 
 Scroll to travel along the board, pick a stop in the menu, or press the left and right arrow keys to go one stop back or forward.
+
+The animations play each time you come to a stop. The board moves for a few seconds when you
+arrive, then comes to rest. The reasons
+behind the look are in [DESIGN.md](DESIGN.md).
+
+The round button in the corner opens a chat with a bot. Visitors type a question, in English or
+simple Taglish, or pick one. It is not an AI: it looks for words it knows and shows the reply
+prepared for them. It also has small talk, jokes, the time and simple sums. It needs no server or API key, and nothing typed is sent or saved.
 
 ## Projects shown
 
 - **Voucher Tracking System**: a web app that finds an office's payment vouchers in one search.
 - **TindahanPOS**: a point of sale for sari-sari stores that works without internet.
 - **Sakay Lakad**: a travel app that shows how to get somewhere, ride by ride.
-- **AI Agents**: what chatbots, AI agents and RAG chatbots each do.
+- **AI Agents**: a chatbot that is live on this site, plus a RAG chatbot (Office Handbook Assistant) and
+  an AI agent (IT Help Desk Agent) that are planned.
 
 ## Built with
 
@@ -58,7 +68,12 @@ Then open http://localhost:5173.
 | To change | Edit |
 |---|---|
 | Name, role, CV, email, links, projects, skills | `src/data/site.js` |
+| What the bot answers, and the words it knows | `src/data/questions.js` |
+| Jokes, fun facts and other small talk | `src/data/chatter.js` |
+| Your jobs and experience, for the Experience section and the bot | `jobs` and `experience` in `src/data/site.js` |
+| How the bot matches a typed question | `src/library/understand.js` |
 | The drawing for each project step | `src/components/StepDrawings.jsx` |
+| The drawing for each job | `src/components/JobDrawings.jsx` |
 | Stop names | `src/data/stops.js` |
 | Colours of the page and the board | the top of `src/index.css` |
 | How the block letters look and behave | `src/scene/letters.js` |

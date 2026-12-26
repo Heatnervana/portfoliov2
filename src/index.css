@@ -55,6 +55,9 @@
   button {
     cursor: pointer;
   }
+  :disabled {
+    cursor: not-allowed;
+  }
   p {
     text-wrap: pretty;
   }
@@ -194,6 +197,12 @@
 }
 /* The header has less room. The CV is still on Home, right below. */
 @media (max-width: 63.99rem) {
+  .menu a {
+    padding-inline: 0.55rem;
+  }
+  .menu a::after {
+    inset-inline: 0.55rem;
+  }
   .top-bar .btn-line {
     display: none;
   }
@@ -208,16 +217,23 @@
   }
   .menu ol {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, minmax(2.75rem, auto));
     gap: 0;
+    padding-inline: 0.25rem;
   }
   .menu a {
     min-height: 3.5rem;
     padding-inline: 0;
-    font-size: 0.875rem;
+    /* Six names have to fit on the narrowest phones. */
+    font-size: clamp(0.75rem, 3.6vw, 0.875rem);
   }
   .menu a::after {
-    inset: 0 0.75rem auto;
+    inset: 0 0.4rem auto;
+  }
+}
+@media (max-width: 22rem) {
+  .menu a {
+    font-stretch: 88%;
   }
 }
 
@@ -344,6 +360,29 @@
   border-radius: 6px;
   background: var(--board);
   font-size: 0.9375rem;
+}
+
+/* The foot of the page. On phones it keeps clear of the menu along the bottom. */
+.foot {
+  position: relative;
+  padding-bottom: var(--tabs);
+  border-top: 1px solid var(--line);
+  background: var(--ground);
+}
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 1rem var(--spacing-gutter);
+}
+.foot p {
+  font-weight: 600;
+}
+.foot .btn {
+  margin-left: auto;
 }
 
 /* Contact form */

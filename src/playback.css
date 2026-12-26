@@ -7,10 +7,7 @@
 /* Nothing plays until the drawing is on screen. */
 .plays:not(.is-playing) *,
 .plays:not(.is-playing) *::before,
-.plays:not(.is-playing) *::after,
-.is-paused *,
-.is-paused *::before,
-.is-paused *::after {
+.plays:not(.is-playing) *::after {
   animation-play-state: paused !important;
 }
 .rise {
@@ -43,6 +40,12 @@
     transform: translateX(-14px);
   }
 }
+/* A bar or a line that grows from its left end. */
+@keyframes hang {
+  from {
+    transform: scaleX(0);
+  }
+}
 @keyframes type {
   from {
     clip-path: inset(0 100% 0 0);
@@ -52,25 +55,12 @@
   }
 }
 
-/* The clock of a drawing that plays in steps, and its button. */
+/* The clock of a drawing that plays in steps. */
 @keyframes clock {
   from {
     transform: scaleX(0);
   }
   to {
     transform: none;
-  }
-}
-.play-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  font-weight: 600;
-}
-/* Nothing moves by itself, so there is nothing to play. The steps can still be chosen. */
-@media (prefers-reduced-motion: reduce) {
-  .play-button {
-    display: none !important;
   }
 }

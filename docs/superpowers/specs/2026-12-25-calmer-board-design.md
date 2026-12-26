@@ -27,14 +27,21 @@ at every stop, and the contact form cannot send.
   of what it does, with its summary facts and tools beside it.
   Opening one shows everything in the page, in one step instead of two.
 - **An opened project:** a walkthrough. Each step has its own drawing on the stage, and the
-  trace between two steps fills while it plays. Pause, replay or choose a step.
+  trace between two steps fills while it plays. Choosing a step stops there.
 - **Method:** one feature goes through the five steps. Its three rules are written, fail as
   tests, pass, are checked for safety and are signed off.
+- **Experience:** added at John Patrick's request, between Projects and Method. The jobs are rows on one
+  black panel, newest first, joined by a trace. Each has a small drawing that plays. Software, IT support and education are below it.
 - **Toolkit:** the skills are four stacked layers with the systems at the bottom. Each focus
   area lights the skills it uses, listed under `focusAreas` in `src/data/site.js`.
-- **Contact:** the three kinds of work on offer are wired to one chip, which switches on when
-  their signals arrive, and visitors are pointed to Facebook. The contact form takes its place
-  once an email address or form service is set.
+- **Contact:** the three kinds of work on offer are wired to one chip, and visitors are pointed
+  to Facebook. The contact form takes its place once an email address or form service is set.
+- **Motion:** each section plays once every time the visitor comes to it, with no replay or
+  pause button. Contact stands still. The board rests a few seconds after each arrival. The reasons are in `DESIGN.md`.
+- **Chat bot:** a round button in the corner opens a chat. Visitors type a question or pick one. John
+  Patrick chose fixed replies over an AI, which would need an API key and cost money to run. The
+  bot matches known words, in English and simple Taglish, and says so when it has no reply. It says
+  that it is not an AI. Its facts come from `src/data/site.js`, and its small talk from `src/data/chatter.js`, where "I" is the bot. A back arrow undoes one question.
 - **Text:** left-aligned, not justified. Wording stays, apart from lines that
   describe the old colours.
 

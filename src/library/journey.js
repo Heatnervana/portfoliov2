@@ -127,10 +127,11 @@ export function visitProject(id) {
   scrollToStop(stops[PROJECTS].id);
 }
 
-const subscribe = (listener) => {
+export const subscribe = (listener) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
 
+export const stopIsActive = (id) => stops[active].id === id;
 export const useActiveStop = () => useSyncExternalStore(subscribe, () => active);
 export const useProject = () => useSyncExternalStore(subscribe, () => journey.project);

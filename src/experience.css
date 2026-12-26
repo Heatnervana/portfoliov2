@@ -1,0 +1,102 @@
+/* The Experience section. Colours come from src/index.css. */
+.jobs {
+  margin-top: 2rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+}
+.jobs > li {
+  display: grid;
+  position: relative;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0 1.5rem 1.75rem;
+}
+.job-art {
+  width: 100%;
+  max-width: 17.75rem;
+  margin-top: 1rem;
+}
+.jobs h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.job-role {
+  margin-top: 0.4rem;
+  font-size: 1.1875rem;
+}
+.jobs ul {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 62ch;
+  margin-top: 1rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.job-built {
+  margin-top: 1.25rem;
+}
+.job-built h4 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.jobs p {
+  max-width: 62ch;
+}
+/* The blue of a link is too dark on black. */
+.jobs .link,
+.jobs .link:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+.jobs .link:hover {
+  text-decoration-thickness: 3px;
+}
+.jobs .link:focus-visible {
+  outline-color: #fff;
+}
+.job-tech {
+  font-weight: 600;
+}
+.job-rest {
+  display: grid;
+  gap: 1.75rem 3rem;
+  margin-top: 2.5rem;
+}
+.job-rest ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+@media (min-width: 48rem) {
+  .jobs {
+    padding: 0.75rem 2rem;
+  }
+  .jobs > li {
+    grid-template-columns: 9.5rem 1fr;
+  }
+  .job-art {
+    grid-column: 2;
+  }
+  /* The year sits level with the name beside it. */
+  .job-kind {
+    padding-top: 0.4rem;
+  }
+  .job-rest {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+}
+/* The drawing moves beside the text once there is room for both. */
+@media (min-width: 60rem) {
+  .jobs > li {
+    grid-template-columns: 9.5rem 1fr 17.75rem;
+  }
+  .job-art {
+    grid-column: 3;
+    align-self: center;
+    margin-top: 0;
+  }
+}
