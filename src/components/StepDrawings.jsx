@@ -38,7 +38,7 @@ const Bubble = ({ from, start, children }) => (
   </p>
 );
 
-/* Voucher Tracking System */
+/* Voucher Library Tracking System */
 
 const vouchers = [
   { name: "Voucher 1041", amount: "₱4,250" },

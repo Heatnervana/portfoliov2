@@ -62,7 +62,7 @@ export const jobs = [
     detail:
       "I also do IT support there. I scan the vouchers, rename the files and upload them to the system I developed.",
     built: {
-      name: "Voucher Tracking System",
+      name: "Voucher Library Tracking System",
       detail:
         "I developed it with AI-driven development, using AI agents (Claude Code and Codex) and agent skills. Anyone in the office who needs a voucher can look it up and get a copy without asking me.",
       project: "voucher-tracking",
@@ -176,7 +176,7 @@ export const workflow = [
 export const projects = [
   {
     id: "voucher-tracking",
-    name: "Voucher Tracking System",
+    name: "Voucher Library Tracking System",
     category: "Web app",
     status: null,
     tagline: "Finds an office's payment vouchers in one search.",

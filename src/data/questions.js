@@ -29,8 +29,8 @@ const skillNames = skills.map((skill) => skill.name);
 // How to ask about each app. One that is not here is asked about by its name.
 const about = {
   "voucher-tracking": {
-    question: "What is the Voucher Tracking System?",
-    words: ["voucher", "vouchers", "voucher tracking", "ocr", "scanned", "cheque"],
+    question: "What is the Voucher Library Tracking System?",
+    words: ["voucher", "vouchers", "voucher tracking", "voucher library", "voucher library tracking", "ocr", "scanned", "cheque"],
   },
   "tindahan-pos": {
     words: ["tindahan", "tindahan pos", "pos", "point of sale", "sari sari", "store", "cashier", "till", "gcash", "barcode"],

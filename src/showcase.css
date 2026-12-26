@@ -41,6 +41,7 @@
   font-size: 1.0625rem;
   font-weight: 700;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .picker-kind,
 .picker-signal {

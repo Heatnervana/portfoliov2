@@ -30,7 +30,7 @@ prepared for them. It also has small talk, jokes, the time and simple sums. It n
 
 ## Projects shown
 
-- **Voucher Tracking System**: a web app that finds an office's payment vouchers in one search.
+- **Voucher Library Tracking System**: a web app that finds an office's payment vouchers in one search.
 - **TindahanPOS**: a point of sale for sari-sari stores that works without internet.
 - **Sakay Lakad**: a travel app that shows how to get somewhere, ride by ride.
 - **AI Agents**: a chatbot that is live on this site, plus a RAG chatbot (Office Handbook Assistant) and

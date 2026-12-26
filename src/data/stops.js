@@ -13,7 +13,7 @@ export const stops = [
 
 // What stands on the Projects stop when one of them is opened. The ids match src/data/site.js.
 export const projectPrints = [
-  { id: "voucher-tracking", print: ["Voucher", "Tracking"] },
+  { id: "voucher-tracking", print: ["Voucher", "Library"] },
   { id: "tindahan-pos", print: ["Tindahan", "POS"] },
   { id: "sakay-lakad", print: ["Sakay", "Lakad"] },
   { id: "ai-agents", print: ["AI", "Agents"] },
