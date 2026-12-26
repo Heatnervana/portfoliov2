@@ -224,8 +224,8 @@ export const projects = [
       "A Windows till for small Philippine stores, built to keep selling through brownouts and dropped connections. It handles barcode scans, items sold by piece, pack or weight, cash, and recorded GCash or Maya payments. It has not been used in a real store yet.",
     facts: [
       { value: "Offline", label: "No internet needed" },
-      { value: "581", label: "Automated tests passing" },
-      { value: "5,000", label: "Products in speed tests" },
+      { value: "3 ways", label: "Sell by piece, pack or weight" },
+      { value: "Barcodes", label: "Scan items or search for them" },
     ],
     steps: [
       {
